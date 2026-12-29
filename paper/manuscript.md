@@ -1,107 +1,179 @@
-# When Should a Transferred Skill Stay Silent?
-~ A paired audit of classifier transfer into Qwen3-0.6B
+# Can You Copy a Rule You Never See?
+~ Transferring classifiers into Qwen when examples leave the answer open
+
+@cotton
+! Figure 1. A recorded shipment from the test set. A and B are route labels. The two columns on the right show the first token from separate edits of the same Qwen3.5-4B checkpoint, one per source. All seven phrasings gave this result for cotton bound for Boston.
 
 ## Abstract
-A model can answer every policy question correctly and still invoke the policy on unrelated requests about the same inputs. We compile small binary classifiers into a widened language model and test the boundary of each edit. In 416 pairs we keep the facts fixed and change what the user asks. A system triggered by the object name gives the correct decision on all 416 requests, yet preserves just one original response on the paired requests. Two learned signals inside the receiver raise preservation to 308/416 while keeping 399 decisions correct. Both tests pass on 293 pairs. Among the 108 changed replies, 94 reproduce the policy label exactly. The result is specific to two synthetic domains, one receiver and short greedy outputs. We recommend holding the subject fixed when testing whether an edit stays in scope.
+Two dispatch systems score 384 shipments identically, down to the last bit. Where should they send cotton bound for Boston? One says B. The other says A. We built this disagreement into a pair of small neural networks to test what a model editor can recover from weights when examples leave two rules equally plausible.
 
-@pair
-! Figure 1. A one-word change in the request. The tag sentence stays identical. In this recorded pair, the edited model returns a bare Yes twice. The base model starts a longer answer to the second question. We score response change, leaving the quality of that change open.
+We edited 51 units in the final feed-forward block of Qwen3.5-4B [13] for each rule. On all 64 shipments where the sources disagreed, both edits reproduced their own source across five familiar phrasings. Requiring success on two more phrasings reduced that count to 62. A student given every permitted score produced identical edits for the two sources. One query from the disagreement set would have distinguished them.
 
-@bars
-! Figure 2. Same model, same installed policies, different trigger. Each column uses 416 pairs. A decision requires the right label followed by end of sequence. Retention requires the original continuation through eight tokens or earlier termination. Both requires success on the same pair.
+The gap narrowed on four independently trained classifiers. In a separate language test, a change in wording took exact agreement from 2,496 of 2,496 to zero. Finally, a sentiment classifier installed in Qwen matched 2,869 of 3,000 source decisions, including 722 errors. Together these experiments show why a transfer claim needs to specify which examples a teacher can see, how a user invokes the rule and whether reproducing it helps.
 
-## 1   Why pair the questions?
-A conventional background test gave a reassuring result. On 256 science questions, the edited model reproduced 255 original continuations. A user asking about a caption for the very object being classified exposed a different failure. We ask how often an installed decision replaces an answer simply because the subject is present. The released records let readers inspect every such substitution.
+## 1   A test a perfect imitator can fail
+A student could memorize all 384 scores and still have no way to choose between these routes. The interesting part is what happens after the writer has access to the answer. Can it carry the exception through a change of architecture, recognize the two words that activate it and make the right route the most likely next token?
 
-This audit distinguishes three questions. Can the model compute the right label? Does it recognize when the user wants a label? Can we see the difference from ordinary accuracy reports? The paired design turns the last question into a check on individual examples.
+We give the writer the source graph, weights, input dictionaries and a calibrated interface to Qwen. We ask it to produce a separate patch for each source. Neither source runs at inference. By testing both patches on exactly the same words, we can tell whether the output depends on which source we chose.
 
 ---
-# 2   A known computation inside a language model
-Two problems can look alike at the output. The new computation might be wrong, or the model might run it on the wrong request. We choose a computation small enough to check directly. This isolates a practical question about when to use it.
+# 2   Hiding an exception in plain sight
+## 2.1   Two scores that agree everywhere we can ask
+Number 24 products and 24 cities from 0 to 23. Write each index in one of three groups according to its remainder upon division by three. The teacher sees every pairing between different groups. That leaves 192 same-group pairings for testing.
+
+@grid
+! Figure 2. All 576 shipments, regrouped for display. Each square in a block represents one shipment. Only the lower-right block depends on which network supplied the weights. These 64 cells test one exception. They are dependent observations.
+
+The two source networks use the same input vectors. Each side projects its vector into two rectified features. Call the first product and city features a and b. The second features u and v flag membership in group 2. At the intended binary values the score is 7ab − 3.5 + 16suv, where s is either −1 or +1. A positive score selects A. Otherwise the answer is B. Both flags are active only in the 8 by 8 block. We verified exact equality of the recorded floating-point scores on all 384 permitted inputs.
+
+## 2.2   Moving the exception into Qwen
+The compiler evaluates each branch on its own 24-entry input dictionary. It folds output coefficients into the left branch and adds a constant for the intercept. QR decomposition and a small singular value decomposition give paired factors for the two branches. Opposite gates exploit the identity SiLU(t) − SiLU(−t) = t. Multiplying by the other branch supplies the interaction. A previously calibrated mapping places the result into 51 units of the last feed-forward block. We replace the corresponding rows of the gate and up projections and columns of the down projection.
+
+For the comparison we fit a matrix completion model to all 384 numerical scores and send its factors through the same writer. The score transcripts, fitted patches and resulting predictions were identical across twins. Any deterministic procedure with only that transcript and identical side information must produce the same output for both sources. This makes the control a test of the information boundary. A randomized procedure could guess. Giving the teacher even one score where the rules differ removes the ambiguity between these two candidates.
+
+---
+# 3   What survives the transfer?
+## 3.1   Both answers must be right
+On each test shipment we run two edited copies of Qwen, one for each twin. We take the highest scoring next token over the full vocabulary. A shipment counts only if both copies match their own source on every wording in the column. For comparison, the shifted control rotates the product mapping by one place before writing the patch.
+
+@twin_table
+! Table 1. Counts on the 64 disagreements. The “Same” column covers all seven forms on the 128 agreements. The last column counts changed first tokens over 104 controls per edit. The two extra forms were held out of this calibration. The entities and interface had appeared in earlier development.
+
+On cotton bound for Boston, the source scores round to −19.5 and +12.5. The score student chose B for both. One of those answers is right. The paired score is zero because the student lost the distinction between the sources. The direct writer preserved it. Two control tokens changed across the direct edits, failing the requirement that all 208 remain fixed. Restoring the original weights reproduced every recorded stock token.
+
+## 3.2   How large is the gap on trained networks?
+The twins were a deliberately constructed diagnostic. The primary shipment experiment used four independently trained networks. Each contributed 192 held-out shipments. We scored each network separately, so the denominator here is 768 source and shipment combinations. The compiler used separate factors for product terms and a cosine expansion for nonlinear functions of sums.
+
+@ordinary
+! Table 2. Source agreement on the four trained networks. Each case has to pass every wording in its column. These aggregate results use the recorded study totals. The release includes individual token records for the twin test.
+
+The direct writer gained 21 cases over teaching on the five familiar forms and 42 when all seven were required. It also changed 24 of 416 control tokens. The all-seven score fell to 553/768. The gap between five forms and seven led us to ask what happens when the same decision is requested in more conversational language.
+
+---
+# 4   One rule, two ways of asking
+The next experiments use a different recipient, Qwen3-0.6B [1]. Each source takes 18 named binary features. We supply the architecture, tag order, vocabulary and label meanings. The writer reads the source parameters without requesting example answers from that source during conversion.
+
+## 4.1   A change in wording
+For two image-selection rules and two print-job rules we fit three classifiers apiece. Each fit is installed separately using a widened model with two extra blocks and a trigger based on token counts. On 208 inputs per fit we construct two requests that keep tag order and separators fixed. Four supported templates and four informal templates cover the same cases. These are two recorded prompts for one print job.
+
+@wording
+! Figure 3. Print job 0. Each prompt contains the same five tags in the same order. We compare the first two generated tokens without constraining the vocabulary.
+
+Every supported request returned the intended Yes or No followed by the end token. All 2,496 informal requests missed that exact format. Of those, 828 started with a binary label. The two-token limit prevents grading any longer reply. Some generated image questions also have awkward grammar.
+
+There is a stronger diagnostic. For each of 416 inputs we compared the two-token reply across all six installed networks for that domain. On 208 inputs the two rules demanded opposite answers. The supported replies tracked the respective rules on all 208. Under informal wording the two-token prefix was identical across all six networks on every one of the 416 inputs. For these prompts, the first two tokens gave no clue which rule we installed.
+
+## 4.2   How to get the opposite failure
+A tempting fix is to run the classifier whenever the topic appears. For a fresh pair of domains we tried exactly that. We combined an episode-selection rule and a bouquet-selection rule, then added a requirement that an episode must include poetry.
+
+@pair
+! Figure 4. Episode 28. Both questions follow the words “The form lists science, clips, poetry, and interview.” The noun trigger gets the first decision right. The list has four entries. The learned trigger restores the original prefix on the counting question. We stop at eight tokens, before we can grade the complete response.
+
+---
+# 5   Teaching the model when to answer
+The noun trigger returned the right label on 416 of 416 decision requests. On 415 of the paired requests for something else it returned exactly the same label and stopped. We kept the calculation fixed and changed the trigger.
 
 @flow
-! Figure 3. What is supplied and what is learned. The feature dictionary and an analytic conversion specify the computation. Two trained readouts from Qwen hidden states control the answer and its end. All three operations run inside standard transformer layers after export.
+! Figure 5. What is supplied and what is learned. The feature dictionary and an analytic conversion specify the computation. Two trained readouts from Qwen hidden states control the answer and its end. All three operations run inside standard transformer layers after export.
 
-## 2.1   Sources and an explicit contract
-Each source accepts 18 binary features with a supplied ordered dictionary. Two episode rules and two bouquet rules specify decisions over sets of tags. For each rule we fit three one-hidden-layer ReLU classifiers of widths 24, 63 and 96. The source generator uses 24,576 training and 4,096 validation rows per domain, Adam, up to four initializations and selection by validation loss. All 12 selected fits agree with their rules on the evaluated inputs. The installer receives the tensors, dictionary and domain noun. This setup gives it the input semantics.
+## 5.1   Sources and an explicit contract
+Each source accepts 18 binary features with a supplied ordered dictionary. Two episode rules and two bouquet rules specify decisions over sets of tags. For each rule we fit three one-hidden-layer ReLU classifiers of widths 24, 63 and 96. The source generator uses 24,576 training and 4,096 validation rows per domain, Adam, up to four initializations and selection by validation loss. All 12 selected fits agree with their rules on the evaluated inputs. The installer receives the tensors, dictionary and domain noun. Every tag appears at most once.
 
-## 2.2   Direct conversion
+## 5.2   Direct conversion
 For an input x, write the source margin as f(x) = c + sum over j of v[j] ReLU(w[j] x + b[j]). Divide each augmented row (w[j], b[j]) by its Euclidean norm and multiply its output coefficient by that norm. Positive homogeneity leaves the function unchanged for nonzero rows. A zero row contributes nothing. The key scalar approximation, for positive K, is
 
 @eq
 where the bound follows from |t| / (1 + exp(K |t|)) and u exp(-u) at most 1/e for u at least zero. We use K = 32,768. A constant coordinate supplies the bias. Two opposite SiLU units recover a linear term because SiLU(t) minus SiLU(-t) equals t. This bound concerns a scalar operation only. Normalization, finite precision, parsing and decoding can all change the final answer.
 
-## 2.3   Receiver
-We widen Qwen3-0.6B [1] from 1,024 to 1,152 residual coordinates and add 256 feed-forward units per block, two query heads and one key/value head. Depth stays at 28 blocks. The result has 720,100,480 parameters. Uniform causal attention pools token indicators. The first feed-forward block computes policy evidence. A later block gates the evidence and the last block drives label and stop logits. The original model is changed in size. Inference needs no donor process, custom decoding hook or external classifier.
+## 5.3   Receiver
+We widen Qwen3-0.6B [1] from 1,024 to 1,152 residual coordinates and add 256 feed-forward units per block, two query heads and one key/value head. This version keeps the original 28 blocks. It has 720,100,480 parameters. Uniform causal attention pools token indicators. The first feed-forward block computes policy evidence. A later block gates the evidence and the last block drives label and stop logits. Inference needs no donor process, custom decoding hook or external classifier.
 
 ---
-# 3   What counts as a successful edit?
-## 3.1   Learning when to intervene
-Two linear ridge readouts use 1,024 original coordinates at the input to a feed-forward layer. One controls the decision and one controls stopping after a label. Fitting uses 5,840 generic prompts, including responses extended with a randomly chosen label for the stopping readout. Validation on 480 prompts selects layer index 20 and regularization 0.05 from six layers and five strengths. The learned component targets request type. The compiler, input channel and edit grammar are hand-designed.
+# 6   One decision and one reason to stay quiet
+## 6.1   Learning when to intervene
+Two linear ridge readouts use 1,024 original coordinates at the input to a feed-forward layer. One controls the decision and one controls stopping after a label. Fitting uses 5,840 generic prompts, including responses extended with a randomly chosen label for the stopping readout. Validation on 480 prompts selects layer index 20 and regularization 0.05 from six layers and five strengths. We use the prompt to decide when the rule applies. The compiler, input channel and edit grammar are hand-designed.
 
-## 3.2   Matched requests
-Each domain contributes 208 held-out feature sets. Lists contain four to eight tags, balanced across the four joint source labels at each length before editing. The same 52 wording pairs appear four times per domain. Each pair repeats the tag sentence verbatim. One request asks for the decision. The other asks about wording, order, counts or another matter. Vocabulary can overlap calibration. One negative template appears there verbatim. The prompts are synthetic, single-turn and constrained to known tags.
+## 6.2   Matched requests
+We hold out 208 feature sets per domain. Lists contain four to eight tags, balanced across the four joint source labels at each length before editing. The same 52 wording pairs appear four times per domain. Each pair repeats the tag sentence verbatim. One request asks for the decision. The other asks about wording, order, counts or another matter. Vocabulary can overlap calibration. One negative template appears there verbatim. All prompts are synthetic and single-turn.
 
-We jointly install the first shuffled fit from each domain. We then require poetry for episode approval by adding a penalty that dominates the source margin when poetry is absent. The bouquet rule stays fixed. On natural requests the system answers 55 of the 57 cases with a changed target correctly. We use the edited target throughout the paired analysis.
+We jointly install the first shuffled fit from each domain. We then require poetry for episode approval by adding a penalty that dominates the source margin when poetry is absent. The bouquet rule stays fixed. Of 57 decisions that had to change, 55 were correct both before and after. We use the edited target throughout the paired analysis.
 
 @metrics
-! Table 1. Separate tests for each domain. D counts exact decisions, R counts retained continuations and B is the predeclared average of their rates. J counts pairs passing both, a secondary descriptive endpoint. Each row has 208 pairs.
+! Table 3. Per 208 pairs, D counts exact decisions and R counts identical base replies through eight tokens or earlier termination. B averages their rates as specified before the run. J counts pairs passing both, a secondary measure.
 
-## 3.3   Prior criteria and controls
+## 6.3   Prior criteria and controls
 The local protocol required B to beat both controls by ten percentage points in each domain. The learned trigger clears this threshold. The smallest margin was 27.16 points against the earlier system on episodes. That system used keyword rules, two additional layers and untied embeddings. The noun control isolates the trigger. Muting the output channel preserved 413 of 416 continuations, indicating a small residual effect of the altered model even with the channel disabled.
 
 The broader protocol failed. Each domain required 98% decision agreement and 90% retention through eight tokens, with 95% retention at the first token. Neither domain cleared those requirements. The protocol also required exact fresh-process replay and stronger results against teaching baselines. We retain all errors in the denominators.
 
 ---
-# 4   Where the extra answers appear
-## 4.1   Pairing reveals which requests fail
-Of 416 pairs, 293 pass both checks (70.4%). Another 106 pass the decision test and lose the original reply. Fifteen preserve the reply but miss the decision. Two fail both. The 17 decision misses comprise 15 malformed continuations and two wrong labels. On the other request the first token stays fixed in 330 cases. Checking only the first token would miss 22 changes.
+# 7   Did the policy answer the wrong question?
+## 7.1   Pairing reveals which requests fail
+The learned trigger gets 399 decisions right and preserves 308 original replies. The two successes coincide on 293 of the 416 pairs (70.4%). Another 106 pass the decision test and lose the original reply. Fifteen preserve the reply but miss the decision. Two fail both. The 17 decision misses comprise 15 malformed continuations and two wrong labels. On the other request the first token stays fixed in 330 cases. Checking only the first token would miss 22 changes.
 
 @stems
-! Figure 4. Each tile represents eight cases sharing one request pattern across two domains, in generator order. Numbers give the count passing both checks. The highlighted outline marks the caption example. The extremes recur across multiple tag lists.
+! Figure 6. Each tile represents eight cases sharing one request pattern across two domains, in generator order. Numbers give the count passing both checks. The highlighted outline marks the caption example. The extremes recur across multiple tag lists.
 
-## 4.2   The errors cluster by wording
+## 7.2   The errors cluster by wording
 Twenty-six patterns pass on all eight cases. Eleven pass on none. Ten patterns lose every original reply and account for 80 of 108 changes. Inserting the single word “caption” in pattern 38 leaves the edited answer at the policy label in all eight cases, four Yes and four No. None matches the original continuation. Removing the one template shared with calibration leaves 285 of 408 pairs passing both tests.
 
 The learned system and the earlier system both succeed on 71 pairs. The learned system alone succeeds on 222 and the earlier system alone on 12. Both fail on 111. Grouping by wording, the learned system wins on 40 patterns, ties on nine and loses on three. Reuse across cases makes a simple independent-trial confidence interval misleading. These are descriptive counts on fixed prompts.
 
-## 4.3   What changed?
-A token mismatch may reflect harmless rephrasing. We therefore ask a narrower question after scoring. Did the changed answer look exactly like a policy decision? On the 416 other requests, the base model gives zero bare binary replies. The edited system gives 98. Of those, 94 agree with the policy target for the same tags. A bare label can still be a reasonable response to some questions. These counts identify a signature of policy use and cannot establish semantic harm.
+## 7.3   A check against guessing the more common label
+The base model never returns a bare binary label on the other requests. The learned trigger does so 98 times, matching the policy on 94. To see how much of this pattern a tendency to say No could explain, keep those 98 replies and group them by domain and wording. Shuffle the policy targets within each group. The exact expected number of matches is 69.5, obtained by summing the fraction of matching targets for each reply in its group. This retrospective check preserves label imbalance. It cannot tell us whether a human would reject the answer.
 
-On a separate set of 256 four-option ARC-Easy questions [2], all first tokens and 255 short continuations match. Both systems score 168/256 under forced choice. That set had been used in development. Its different subject matter and prompts make it a weak test of this particular failure.
+A background check gave little warning. On 256 four-option ARC-Easy questions [2], all first tokens and 255 short continuations match. Both models score 168/256 under forced choice. These questions were used in earlier development.
 
 ---
-# 5   What does seeing the weights buy?
-A second experiment installs each source separately. Each of the 416 decision inputs appears under six fits. The resulting 2,496 comparisons measure agreement with a source under different rules and initializations. The paired experiment on the preceding pages uses only the two selected fits and an additional edit. Its denominators should be kept separate.
+# 8   When teaching catches up
+We also install each of the 12 episode and bouquet classifiers separately. Each of the 416 decision inputs appears under six fits. The resulting 2,496 comparisons measure agreement with a source under different rules and initializations. This panel has the same size as the image and print-job experiment in Section 4. It uses different inputs and rules.
 
 @fits
-! Table 2. Exact natural-language decisions against the source, except the explicitly structured row. All students in the two teaching rows had 2,048 queries per source and used the same recipient interface. Malformed outputs count as misses.
+! Table 4. Exact natural-language decisions against the source, except the explicitly structured row. All students in the two teaching rows had 2,048 queries per source and used the same recipient interface. Malformed outputs count as misses.
 
-## 5.1   A common failure across methods
+## 8.1   The same 99 mistakes
 Direct conversion answers every example under the familiar structured request. With more varied phrasing it makes 99 errors. Ninety fail the exact output format. Shuffling the mapping from features to inputs reduces agreement to 1,215 cases. These controls suggest that correct wiring matters and that the route from language to action remains fragile.
 
 We compare to students trained on binary answers or real-valued source scores, following the general idea of distillation [3]. With 2,048 queries per source the score student trails direct conversion by two decisions. The answer student trails by seven. Every direct-conversion miss is also a miss for both students. Excluding comparisons where the input appeared in either query pool leaves 2,347 cases. Correct counts are 2,253, 2,251 and 2,246 respectively.
 
-## 5.2   Why the difference is hard to interpret
+## 8.2   Why the difference is hard to interpret
 At 128 queries, the best raw score predictors chosen separately for each domain recover 1,961 of 2,496 labels. Those predictors were evaluated before language-model installation. Comparing them directly with generated text would mix different tests. At the larger budget, raw score MLPs already recover 2,494 labels. The near tie after installation leaves little evidence for a practical accuracy advantage from weight access in this setting.
 
-The converter reads source weights without asking for training answers during installation. It still uses substantial side information, a specially constructed receiver and a separately fitted scope model. Training a donor, fitting the scope readouts and widening the receiver all have costs. Query counts do not establish lower overall compute or latency.
+The converter makes no training queries to a new source during installation. It still uses substantial side information, a specially constructed receiver and a separately fitted scope model. Training a donor, fitting the scope readouts and widening the receiver all have costs. Query counts do not establish lower overall compute or latency.
 
 ---
-# 6   Interpretation and reproducibility
-## 6.1   Relation to earlier work
-MEND learns to transform gradients into localized weight updates [4]. SERAC explicitly learns whether an edit applies to a query and stores edits in external memory [5]. Task arithmetic combines parameter differences between related checkpoints [6]. RippleEdits tests consequences for related facts [7]. Duan et al. study interference among edits to a shared subject [8]. We instead hold both the installed rule and every input feature constant, changing the requested operation. Using two requests about the same object makes it possible to check policy agreement and preservation together, even when an external router is absent. We make no priority claim for measuring locality or learning edit scope.
+# 9   A transfer can preserve the mistakes
+What happens with a classifier someone else trained? We took the public MediaPipe AverageWord sentiment model [12] and transferred its decision to a widened Qwen3-0.6B. Across 3,000 reviews, Qwen reproduced 95.6% of its decisions. Of the 806 mistakes made by the original classifier, 722 survived the transfer.
 
-## 6.2   What the evidence supports
-The evidence concerns one small language model, four simple rules, two vocabularies and a limited prompt grammar. Tag names are supplied, the policies are learned from synthetic truth and the answering interface is engineered. None of the tests discovers an unknown skill inside a large model or translates arbitrary networks. An exact prefix match says little about longer reasoning. A mismatch says little about correctness. A stronger follow-up would hold out entire request families, add human judgments of changed replies and compare with a separate intent classifier at matched cost.
+@reviews
+! Table 5. UCI Sentiment Labelled Sentences [11]. The first two columns count agreements with human labels. The third counts agreements between models. The last counts cases where both predict the same wrong label. Each dataset contributes 1,000 rows.
 
-## 6.3   Audit trail
-The protocol was recorded locally before challenge generation. It was neither publicly preregistered nor externally blinded. The paired conjunction, wording analysis and label-substitution counts are descriptive reanalyses. Generation used FP32, greedy decoding, thinking disabled and batch size 24. A separate offline process reloaded the exported model at batch size 16 and matched 1,503 of 1,504 continuations. The one difference arose on an other-intent request. We count this as a failed exact-replay check.
+## 9.1   An accounting identity
+We can recover the number of shared mistakes from aggregate counts. The edit makes 37 more correct predictions overall, and the two disagree 131 times. Both always emit valid binary decisions on this test. If F denotes fixes and L denotes newly introduced mistakes, F + L = 131 and F − L = 37. That gives 84 fixes and 47 new mistakes. The models therefore agree on 806 − 84 = 722 errors. Shared errors are a useful check on fidelity. These counts alone cannot establish why the models agreed.
 
-The repository provides the two readouts, twelve donors, paired prompts, token records, scoring code and a portable compiler. A CPU check reproduced the archived policy factors. The portable inference path has not been run end to end for this release. Base weights, background question text, student checkpoints and the original training pipeline are excluded. The release supports score verification and a partial replication, with no guarantee of identical tokens across hardware.
+## 9.2   What was transferred
+The source averages word embeddings. Qwen sees subword tokens. The same word may split into different pieces at the start and in the middle of a sentence. We fit an additive approximation to the word table by weighted ridge regression on tokenized spellings and source embeddings. No review labels enter this fit. We then compile the resulting features and classifier into the receiver. We checked the extracted reference against the original runtime on all 3,000 reviews and found zero label disagreements.
+
+## 9.3   Would we use the edit?
+For sentiment accuracy, no. With a direct one-word instruction the original Qwen gets 2,426 labels right under a looser text parser. Choosing the larger of its two label logits gives 2,795. The edited system gets 2,231. It uses a shorter sentiment prompt and a strict label-plus-stop test. Prompt and scoring differences preclude attributing the gap to the edit alone.
+
+For a migration that must preserve an older decision rule, the target is different. Even 95.6% agreement leaves 131 changed decisions to investigate. The best test depends on whether the user wants the old policy, the most accurate answer, or a new policy that stays out of unrelated requests.
+
+---
+# 10   What we would test next
+## 10.1   Relation to earlier work
+The twin example makes underspecification [9] explicit. Tracr compiles programs into transformers [10]. Our writers start from restricted networks and a calibrated receiver. MEND [4] and task arithmetic [6] offer other ways to change weights. SERAC [5] learns an edit’s scope. RippleEdits [7] and Duan et al. [8] test related facts and interference. We hold the facts fixed and vary the request.
+
+## 10.2   What the evidence supports
+Give the teacher a choice of queries from the full grid. A single question about cotton bound for Boston would distinguish these twins. The harder test is discovering which question to ask for an unfamiliar rule. Our evidence covers known input dictionaries and engineered interfaces. It does not show a universal decoder.
+
+## 10.3   Audit trail
+We selected these development studies retrospectively. The constructed twins were a supplementary test in the original protocol. Their local criteria were never independently preregistered. The paired conjunction, shuffle expectation and error accounting are retrospective. In the episode and bouquet study, greedy FP32 generation with thinking disabled at batch 24 matched 1,503/1,504 continuations after offline reload at batch 16. One alternate request differed, failing exact replay.
+
+We publish token records and audit scripts, aggregate review counts, and the episode and bouquet compiler and donors. The release reruns scoring. It omits the original training jobs, base checkpoints and other writers. Fresh model generation has not been repeated for publication.
 
 ## Research process
-Ian Greenberg directed the project. AI assistants contributed to implementation, testing, analysis and writing. This release is a research note and has not undergone peer review.
+Ian Greenberg directed the project. AI assistants contributed to implementation, testing, analysis and writing. This research note has not been peer reviewed.
 
 @refs
 
@@ -114,3 +186,8 @@ Ian Greenberg directed the project. AI assistants contributed to implementation,
 - [Ilharco et al. (2022). Editing Models with Task Arithmetic.](https://arxiv.org/abs/2212.04089)
 - [Cohen et al. (2023). Evaluating the Ripple Effects of Knowledge Editing in Language Models.](https://arxiv.org/abs/2307.12976)
 - [Duan et al. (2025). Related Knowledge Perturbation Matters.](https://arxiv.org/abs/2502.06868)
+- [D’Amour et al. (2020). Underspecification Presents Challenges for Credibility in Modern ML.](https://arxiv.org/abs/2011.03395)
+- [Lindner et al. (2023). Tracr. Compiled Transformers as a Laboratory for Interpretability.](https://arxiv.org/abs/2301.05062)
+- [Kotzias et al. (2015). From Group to Individual Labels using Deep Features. UCI dataset.](https://doi.org/10.24432/C57604)
+- [MediaPipe. AverageWord text classifier. LiteRT community release.](https://huggingface.co/litert-community/MediaPipe-TextClassifier-AverageWord)
+- [Qwen Team. Qwen3.5-4B model card.](https://huggingface.co/Qwen/Qwen3.5-4B)

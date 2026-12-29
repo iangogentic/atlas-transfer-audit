@@ -1,0 +1,417 @@
+domain,case,supported,informal
+0,0,"Can the image pass with tower, boat, forest, night?","Would a image with tower, boat, forest, night make the cut?"
+0,1,Should this image be approved for boat / coast / market / crowd?,Would you sign off on the image with boat / coast / market / crowd?
+0,2,For a image I have lake; trail; tower; crowd; traffic; street; market; forest. Is that allowed?,"For a image, lake; trail; tower; crowd; traffic; street; market; forest. Is that okay?"
+0,3,Is this image suitable given forest crowd street lake tower boat market?,Would a image go through with forest crowd street lake tower boat market?
+0,4,"Can the image pass with reflection, crowd, traffic, forest, lake, coast, boat, night?","Would a image with reflection, crowd, traffic, forest, lake, coast, boat, night make the cut?"
+0,5,Should this image be approved for mountain / crowd / market / park?,Would you sign off on the image with mountain / crowd / market / park?
+0,6,For a image I have coast; sun; market; mountain; street; tower. Is that allowed?,"For a image, coast; sun; market; mountain; street; tower. Is that okay?"
+0,7,Is this image suitable given street lake river tower forest market sun?,Would a image go through with street lake river tower forest market sun?
+0,8,"Can the image pass with trail, bridge, park, street, forest, market, boat, wide?","Would a image with trail, bridge, park, street, forest, market, boat, wide make the cut?"
+0,9,Should this image be approved for forest / night / traffic / boat / market?,Would you sign off on the image with forest / night / traffic / boat / market?
+0,10,For a image I have night; mountain; street; lake. Is that allowed?,"For a image, night; mountain; street; lake. Is that okay?"
+0,11,Is this image suitable given lake crowd bridge river?,Would a image go through with lake crowd bridge river?
+0,12,"Can the image pass with reflection, sun, street, tower?","Would a image with reflection, sun, street, tower make the cut?"
+0,13,Should this image be approved for tower / traffic / park / lake?,Would you sign off on the image with tower / traffic / park / lake?
+0,14,For a image I have market; lake; forest; park; street; reflection; sun. Is that allowed?,"For a image, market; lake; forest; park; street; reflection; sun. Is that okay?"
+0,15,Is this image suitable given street traffic boat night coast tower crowd?,Would a image go through with street traffic boat night coast tower crowd?
+0,16,"Can the image pass with bridge, tower, park, forest, street, coast, crowd?","Would a image with bridge, tower, park, forest, street, coast, crowd make the cut?"
+0,17,Should this image be approved for market / forest / coast / tower / night / river?,Would you sign off on the image with market / forest / coast / tower / night / river?
+0,18,For a image I have street; mountain; reflection; night. Is that allowed?,"For a image, street; mountain; reflection; night. Is that okay?"
+0,19,Is this image suitable given bridge night tower reflection wide crowd mountain traffic?,Would a image go through with bridge night tower reflection wide crowd mountain traffic?
+0,20,"Can the image pass with forest, sun, boat, mountain, reflection, crowd, park?","Would a image with forest, sun, boat, mountain, reflection, crowd, park make the cut?"
+0,21,Should this image be approved for crowd / market / street / lake / bridge?,Would you sign off on the image with crowd / market / street / lake / bridge?
+0,22,For a image I have forest; night; bridge; reflection. Is that allowed?,"For a image, forest; night; bridge; reflection. Is that okay?"
+0,23,Is this image suitable given lake bridge sun boat?,Would a image go through with lake bridge sun boat?
+0,24,"Can the image pass with street, market, park, forest, lake, bridge, boat, crowd?","Would a image with street, market, park, forest, lake, bridge, boat, crowd make the cut?"
+0,25,Should this image be approved for reflection / forest / traffic / night / wide / crowd / boat?,Would you sign off on the image with reflection / forest / traffic / night / wide / crowd / boat?
+0,26,For a image I have park; trail; tower; street; boat; coast; mountain. Is that allowed?,"For a image, park; trail; tower; street; boat; coast; mountain. Is that okay?"
+0,27,Is this image suitable given sun park tower coast bridge market?,Would a image go through with sun park tower coast bridge market?
+0,28,"Can the image pass with forest, lake, coast, market, traffic?","Would a image with forest, lake, coast, market, traffic make the cut?"
+0,29,Should this image be approved for street / boat / night / mountain / lake?,Would you sign off on the image with street / boat / night / mountain / lake?
+0,30,For a image I have sun; coast; tower; lake; boat; mountain. Is that allowed?,"For a image, sun; coast; tower; lake; boat; mountain. Is that okay?"
+0,31,Is this image suitable given crowd bridge boat park?,Would a image go through with crowd bridge boat park?
+0,32,"Can the image pass with mountain, street, night, tower, reflection?","Would a image with mountain, street, night, tower, reflection make the cut?"
+0,33,Should this image be approved for bridge / lake / boat / night / traffic / river?,Would you sign off on the image with bridge / lake / boat / night / traffic / river?
+0,34,For a image I have crowd; sun; coast; tower; bridge; trail; forest; boat. Is that allowed?,"For a image, crowd; sun; coast; tower; bridge; trail; forest; boat. Is that okay?"
+0,35,Is this image suitable given crowd bridge coast park tower?,Would a image go through with crowd bridge coast park tower?
+0,36,"Can the image pass with sun, river, forest, traffic, bridge, mountain, market?","Would a image with sun, river, forest, traffic, bridge, mountain, market make the cut?"
+0,37,Should this image be approved for night / boat / reflection / mountain / forest / wide / coast / crowd?,Would you sign off on the image with night / boat / reflection / mountain / forest / wide / coast / crowd?
+0,38,For a image I have crowd; coast; river; wide. Is that allowed?,"For a image, crowd; coast; river; wide. Is that okay?"
+0,39,Is this image suitable given wide sun park mountain lake crowd traffic bridge?,Would a image go through with wide sun park mountain lake crowd traffic bridge?
+0,40,"Can the image pass with crowd, trail, tower, night, boat, coast, street, park?","Would a image with crowd, trail, tower, night, boat, coast, street, park make the cut?"
+0,41,Should this image be approved for wide / mountain / street / night / trail / traffic?,Would you sign off on the image with wide / mountain / street / night / trail / traffic?
+0,42,For a image I have coast; bridge; park; wide; traffic; river; crowd. Is that allowed?,"For a image, coast; bridge; park; wide; traffic; river; crowd. Is that okay?"
+0,43,Is this image suitable given night tower reflection bridge forest?,Would a image go through with night tower reflection bridge forest?
+0,44,"Can the image pass with lake, traffic, street, trail, forest, reflection, boat, market?","Would a image with lake, traffic, street, trail, forest, reflection, boat, market make the cut?"
+0,45,Should this image be approved for traffic / coast / bridge / tower / wide?,Would you sign off on the image with traffic / coast / bridge / tower / wide?
+0,46,For a image I have tower; bridge; wide; coast; river. Is that allowed?,"For a image, tower; bridge; wide; coast; river. Is that okay?"
+0,47,Is this image suitable given wide lake trail sun tower forest?,Would a image go through with wide lake trail sun tower forest?
+0,48,"Can the image pass with park, crowd, bridge, coast, forest, boat?","Would a image with park, crowd, bridge, coast, forest, boat make the cut?"
+0,49,Should this image be approved for crowd / river / sun / reflection / mountain?,Would you sign off on the image with crowd / river / sun / reflection / mountain?
+0,50,For a image I have bridge; coast; tower; forest; night; park. Is that allowed?,"For a image, bridge; coast; tower; forest; night; park. Is that okay?"
+0,51,Is this image suitable given reflection boat trail forest river lake traffic wide?,Would a image go through with reflection boat trail forest river lake traffic wide?
+0,52,"Can the image pass with river, night, coast, wide, tower, street?","Would a image with river, night, coast, wide, tower, street make the cut?"
+0,53,Should this image be approved for mountain / lake / street / crowd / boat?,Would you sign off on the image with mountain / lake / street / crowd / boat?
+0,54,For a image I have park; wide; lake; crowd; mountain; sun; traffic. Is that allowed?,"For a image, park; wide; lake; crowd; mountain; sun; traffic. Is that okay?"
+0,55,Is this image suitable given tower street reflection wide?,Would a image go through with tower street reflection wide?
+0,56,"Can the image pass with trail, crowd, sun, river, lake, boat, park?","Would a image with trail, crowd, sun, river, lake, boat, park make the cut?"
+0,57,Should this image be approved for street / tower / coast / boat / reflection / forest / lake?,Would you sign off on the image with street / tower / coast / boat / reflection / forest / lake?
+0,58,For a image I have sun; bridge; boat; forest; traffic; trail; mountain; coast. Is that allowed?,"For a image, sun; bridge; boat; forest; traffic; trail; mountain; coast. Is that okay?"
+0,59,Is this image suitable given river street trail reflection bridge boat market wide?,Would a image go through with river street trail reflection bridge boat market wide?
+0,60,"Can the image pass with river, bridge, reflection, forest?","Would a image with river, bridge, reflection, forest make the cut?"
+0,61,Should this image be approved for forest / mountain / sun / traffic / trail / reflection?,Would you sign off on the image with forest / mountain / sun / traffic / trail / reflection?
+0,62,For a image I have boat; sun; forest; traffic; coast. Is that allowed?,"For a image, boat; sun; forest; traffic; coast. Is that okay?"
+0,63,Is this image suitable given river night wide tower mountain park market?,Would a image go through with river night wide tower mountain park market?
+0,64,"Can the image pass with traffic, coast, tower, bridge, park, sun, market?","Would a image with traffic, coast, tower, bridge, park, sun, market make the cut?"
+0,65,Should this image be approved for traffic / trail / coast / forest / crowd / park / night / boat?,Would you sign off on the image with traffic / trail / coast / forest / crowd / park / night / boat?
+0,66,For a image I have street; forest; night; crowd; coast; boat. Is that allowed?,"For a image, street; forest; night; crowd; coast; boat. Is that okay?"
+0,67,Is this image suitable given river boat reflection wide sun forest park?,Would a image go through with river boat reflection wide sun forest park?
+0,68,"Can the image pass with night, wide, street, park?","Would a image with night, wide, street, park make the cut?"
+0,69,Should this image be approved for crowd / river / bridge / coast / wide / reflection / traffic / tower?,Would you sign off on the image with crowd / river / bridge / coast / wide / reflection / traffic / tower?
+0,70,For a image I have boat; lake; forest; coast; reflection; traffic. Is that allowed?,"For a image, boat; lake; forest; coast; reflection; traffic. Is that okay?"
+0,71,Is this image suitable given sun coast lake trail park?,Would a image go through with sun coast lake trail park?
+0,72,"Can the image pass with river, street, bridge, park, night, market, mountain?","Would a image with river, street, bridge, park, night, market, mountain make the cut?"
+0,73,Should this image be approved for crowd / traffic / wide / river / coast / park?,Would you sign off on the image with crowd / traffic / wide / river / coast / park?
+0,74,For a image I have reflection; street; boat; bridge; river; sun. Is that allowed?,"For a image, reflection; street; boat; bridge; river; sun. Is that okay?"
+0,75,Is this image suitable given wide lake reflection street night crowd?,Would a image go through with wide lake reflection street night crowd?
+0,76,"Can the image pass with boat, forest, mountain, trail?","Would a image with boat, forest, mountain, trail make the cut?"
+0,77,Should this image be approved for coast / bridge / boat / park / forest?,Would you sign off on the image with coast / bridge / boat / park / forest?
+0,78,For a image I have park; tower; market; mountain; night. Is that allowed?,"For a image, park; tower; market; mountain; night. Is that okay?"
+0,79,Is this image suitable given forest street market boat tower lake?,Would a image go through with forest street market boat tower lake?
+0,80,"Can the image pass with tower, street, lake, market, forest, reflection, sun, river?","Would a image with tower, street, lake, market, forest, reflection, sun, river make the cut?"
+0,81,Should this image be approved for crowd / trail / tower / wide?,Would you sign off on the image with crowd / trail / tower / wide?
+0,82,For a image I have wide; market; reflection; night; lake; tower. Is that allowed?,"For a image, wide; market; reflection; night; lake; tower. Is that okay?"
+0,83,Is this image suitable given night bridge coast reflection?,Would a image go through with night bridge coast reflection?
+0,84,"Can the image pass with trail, forest, crowd, night, street, lake, bridge?","Would a image with trail, forest, crowd, night, street, lake, bridge make the cut?"
+0,85,Should this image be approved for tower / street / market / wide / coast / traffic?,Would you sign off on the image with tower / street / market / wide / coast / traffic?
+0,86,For a image I have wide; trail; boat; bridge; market; mountain. Is that allowed?,"For a image, wide; trail; boat; bridge; market; mountain. Is that okay?"
+0,87,Is this image suitable given coast bridge reflection traffic park?,Would a image go through with coast bridge reflection traffic park?
+0,88,"Can the image pass with boat, bridge, street, forest, tower, mountain, lake?","Would a image with boat, bridge, street, forest, tower, mountain, lake make the cut?"
+0,89,Should this image be approved for reflection / bridge / lake / sun / tower?,Would you sign off on the image with reflection / bridge / lake / sun / tower?
+0,90,For a image I have trail; crowd; bridge; wide; boat; mountain; tower. Is that allowed?,"For a image, trail; crowd; bridge; wide; boat; mountain; tower. Is that okay?"
+0,91,Is this image suitable given street mountain boat lake?,Would a image go through with street mountain boat lake?
+0,92,"Can the image pass with trail, night, river, traffic, wide, coast, boat, forest?","Would a image with trail, night, river, traffic, wide, coast, boat, forest make the cut?"
+0,93,Should this image be approved for crowd / tower / trail / coast / wide / river?,Would you sign off on the image with crowd / tower / trail / coast / wide / river?
+0,94,For a image I have street; coast; mountain; boat; traffic; reflection; night. Is that allowed?,"For a image, street; coast; mountain; boat; traffic; reflection; night. Is that okay?"
+0,95,Is this image suitable given street boat tower wide lake?,Would a image go through with street boat tower wide lake?
+0,96,"Can the image pass with night, river, bridge, tower, traffic?","Would a image with night, river, bridge, tower, traffic make the cut?"
+0,97,Should this image be approved for reflection / market / trail / lake / boat / forest / street?,Would you sign off on the image with reflection / market / trail / lake / boat / forest / street?
+0,98,For a image I have reflection; wide; lake; crowd; forest. Is that allowed?,"For a image, reflection; wide; lake; crowd; forest. Is that okay?"
+0,99,Is this image suitable given night river wide traffic?,Would a image go through with night river wide traffic?
+0,100,"Can the image pass with park, river, night, wide, boat, market, bridge, mountain?","Would a image with park, river, night, wide, boat, market, bridge, mountain make the cut?"
+0,101,Should this image be approved for street / boat / river / park?,Would you sign off on the image with street / boat / river / park?
+0,102,For a image I have river; market; night; street; park; bridge; lake; wide. Is that allowed?,"For a image, river; market; night; street; park; bridge; lake; wide. Is that okay?"
+0,103,Is this image suitable given wide bridge trail traffic forest coast mountain street?,Would a image go through with wide bridge trail traffic forest coast mountain street?
+0,104,"Can the image pass with reflection, park, boat, coast, tower?","Would a image with reflection, park, boat, coast, tower make the cut?"
+0,105,Should this image be approved for trail / traffic / park / tower / market / coast?,Would you sign off on the image with trail / traffic / park / tower / market / coast?
+0,106,For a image I have trail; bridge; park; reflection; market; river. Is that allowed?,"For a image, trail; bridge; park; reflection; market; river. Is that okay?"
+0,107,Is this image suitable given forest tower mountain wide park market night street?,Would a image go through with forest tower mountain wide park market night street?
+0,108,"Can the image pass with coast, forest, lake, boat?","Would a image with coast, forest, lake, boat make the cut?"
+0,109,Should this image be approved for night / street / trail / lake / wide / park / coast / bridge?,Would you sign off on the image with night / street / trail / lake / wide / park / coast / bridge?
+0,110,For a image I have river; night; trail; boat; bridge; wide. Is that allowed?,"For a image, river; night; trail; boat; bridge; wide. Is that okay?"
+0,111,Is this image suitable given market sun bridge river forest mountain?,Would a image go through with market sun bridge river forest mountain?
+0,112,"Can the image pass with market, mountain, sun, wide, boat, coast?","Would a image with market, mountain, sun, wide, boat, coast make the cut?"
+0,113,Should this image be approved for street / river / trail / wide?,Would you sign off on the image with street / river / trail / wide?
+0,114,For a image I have traffic; wide; mountain; boat; park; bridge. Is that allowed?,"For a image, traffic; wide; mountain; boat; park; bridge. Is that okay?"
+0,115,Is this image suitable given trail river night lake crowd traffic park?,Would a image go through with trail river night lake crowd traffic park?
+0,116,"Can the image pass with wide, park, reflection, street, night?","Would a image with wide, park, reflection, street, night make the cut?"
+0,117,Should this image be approved for night / traffic / bridge / park / mountain / coast / tower?,Would you sign off on the image with night / traffic / bridge / park / mountain / coast / tower?
+0,118,For a image I have night; wide; traffic; bridge; forest. Is that allowed?,"For a image, night; wide; traffic; bridge; forest. Is that okay?"
+0,119,Is this image suitable given traffic forest wide night?,Would a image go through with traffic forest wide night?
+0,120,"Can the image pass with street, river, trail, boat?","Would a image with street, river, trail, boat make the cut?"
+0,121,Should this image be approved for trail / lake / bridge / coast / forest / street?,Would you sign off on the image with trail / lake / bridge / coast / forest / street?
+0,122,For a image I have lake; wide; mountain; market; forest; crowd. Is that allowed?,"For a image, lake; wide; mountain; market; forest; crowd. Is that okay?"
+0,123,Is this image suitable given boat forest reflection mountain wide street traffic?,Would a image go through with boat forest reflection mountain wide street traffic?
+0,124,"Can the image pass with wide, market, street, tower, crowd, forest, mountain, coast?","Would a image with wide, market, street, tower, crowd, forest, mountain, coast make the cut?"
+0,125,Should this image be approved for forest / boat / reflection / crowd / traffic / lake / park?,Would you sign off on the image with forest / boat / reflection / crowd / traffic / lake / park?
+0,126,For a image I have boat; reflection; street; night; trail; park. Is that allowed?,"For a image, boat; reflection; street; night; trail; park. Is that okay?"
+0,127,Is this image suitable given forest tower bridge sun street wide?,Would a image go through with forest tower bridge sun street wide?
+0,128,"Can the image pass with forest, boat, market, park, street, lake, bridge?","Would a image with forest, boat, market, park, street, lake, bridge make the cut?"
+0,129,Should this image be approved for coast / market / boat / street / reflection / trail / forest?,Would you sign off on the image with coast / market / boat / street / reflection / trail / forest?
+0,130,For a image I have market; boat; tower; lake; coast; trail; forest. Is that allowed?,"For a image, market; boat; tower; lake; coast; trail; forest. Is that okay?"
+0,131,Is this image suitable given lake mountain forest night tower wide market?,Would a image go through with lake mountain forest night tower wide market?
+0,132,"Can the image pass with tower, market, forest, sun, coast, lake, wide?","Would a image with tower, market, forest, sun, coast, lake, wide make the cut?"
+0,133,Should this image be approved for sun / park / boat / market?,Would you sign off on the image with sun / park / boat / market?
+0,134,For a image I have coast; lake; mountain; tower; sun. Is that allowed?,"For a image, coast; lake; mountain; tower; sun. Is that okay?"
+0,135,Is this image suitable given reflection wide lake sun tower river?,Would a image go through with reflection wide lake sun tower river?
+0,136,"Can the image pass with park, bridge, river, market, trail, street, boat, lake?","Would a image with park, bridge, river, market, trail, street, boat, lake make the cut?"
+0,137,Should this image be approved for mountain / street / night / tower / wide / coast / market / park?,Would you sign off on the image with mountain / street / night / tower / wide / coast / market / park?
+0,138,For a image I have tower; boat; river; park; reflection. Is that allowed?,"For a image, tower; boat; river; park; reflection. Is that okay?"
+0,139,Is this image suitable given park tower market trail coast?,Would a image go through with park tower market trail coast?
+0,140,"Can the image pass with river, lake, crowd, boat, reflection, market, sun, forest?","Would a image with river, lake, crowd, boat, reflection, market, sun, forest make the cut?"
+0,141,Should this image be approved for forest / market / river / coast / sun / street?,Would you sign off on the image with forest / market / river / coast / sun / street?
+0,142,For a image I have crowd; night; coast; trail; park; river; bridge. Is that allowed?,"For a image, crowd; night; coast; trail; park; river; bridge. Is that okay?"
+0,143,Is this image suitable given forest tower wide bridge mountain street?,Would a image go through with forest tower wide bridge mountain street?
+0,144,"Can the image pass with street, wide, coast, mountain, boat, bridge, park, tower?","Would a image with street, wide, coast, mountain, boat, bridge, park, tower make the cut?"
+0,145,Should this image be approved for market / reflection / wide / boat?,Would you sign off on the image with market / reflection / wide / boat?
+0,146,For a image I have coast; night; crowd; river; boat. Is that allowed?,"For a image, coast; night; crowd; river; boat. Is that okay?"
+0,147,Is this image suitable given crowd night traffic river wide bridge coast?,Would a image go through with crowd night traffic river wide bridge coast?
+0,148,"Can the image pass with crowd, lake, park, reflection, boat, sun?","Would a image with crowd, lake, park, reflection, boat, sun make the cut?"
+0,149,Should this image be approved for wide / park / crowd / river / sun / lake / traffic / reflection?,Would you sign off on the image with wide / park / crowd / river / sun / lake / traffic / reflection?
+0,150,For a image I have bridge; street; reflection; traffic; wide; trail. Is that allowed?,"For a image, bridge; street; reflection; traffic; wide; trail. Is that okay?"
+0,151,Is this image suitable given traffic forest market trail park tower?,Would a image go through with traffic forest market trail park tower?
+0,152,"Can the image pass with park, traffic, sun, wide?","Would a image with park, traffic, sun, wide make the cut?"
+0,153,Should this image be approved for trail / night / tower / coast / street / bridge?,Would you sign off on the image with trail / night / tower / coast / street / bridge?
+0,154,For a image I have forest; park; market; crowd; wide. Is that allowed?,"For a image, forest; park; market; crowd; wide. Is that okay?"
+0,155,Is this image suitable given sun mountain forest street boat trail wide coast?,Would a image go through with sun mountain forest street boat trail wide coast?
+0,156,"Can the image pass with boat, bridge, traffic, forest, trail?","Would a image with boat, bridge, traffic, forest, trail make the cut?"
+0,157,Should this image be approved for wide / market / street / trail / bridge / night?,Would you sign off on the image with wide / market / street / trail / bridge / night?
+0,158,For a image I have bridge; wide; mountain; traffic; river. Is that allowed?,"For a image, bridge; wide; mountain; traffic; river. Is that okay?"
+0,159,Is this image suitable given street park trail lake reflection night boat?,Would a image go through with street park trail lake reflection night boat?
+0,160,"Can the image pass with forest, coast, traffic, park, street, trail?","Would a image with forest, coast, traffic, park, street, trail make the cut?"
+0,161,Should this image be approved for boat / lake / traffic / park / river?,Would you sign off on the image with boat / lake / traffic / park / river?
+0,162,For a image I have forest; lake; tower; mountain; wide; market; boat; night. Is that allowed?,"For a image, forest; lake; tower; mountain; wide; market; boat; night. Is that okay?"
+0,163,Is this image suitable given crowd sun park traffic?,Would a image go through with crowd sun park traffic?
+0,164,"Can the image pass with trail, bridge, street, night, mountain?","Would a image with trail, bridge, street, night, mountain make the cut?"
+0,165,Should this image be approved for boat / tower / crowd / park / coast / reflection?,Would you sign off on the image with boat / tower / crowd / park / coast / reflection?
+0,166,For a image I have street; market; lake; park; wide; tower; night; mountain. Is that allowed?,"For a image, street; market; lake; park; wide; tower; night; mountain. Is that okay?"
+0,167,Is this image suitable given park street coast mountain boat trail crowd tower?,Would a image go through with park street coast mountain boat trail crowd tower?
+0,168,"Can the image pass with river, bridge, night, tower?","Would a image with river, bridge, night, tower make the cut?"
+0,169,Should this image be approved for reflection / coast / night / street / forest / park / trail?,Would you sign off on the image with reflection / coast / night / street / forest / park / trail?
+0,170,For a image I have bridge; crowd; night; trail. Is that allowed?,"For a image, bridge; crowd; night; trail. Is that okay?"
+0,171,Is this image suitable given park night tower wide boat street coast?,Would a image go through with park night tower wide boat street coast?
+0,172,"Can the image pass with tower, mountain, crowd, forest, market, traffic?","Would a image with tower, mountain, crowd, forest, market, traffic make the cut?"
+0,173,Should this image be approved for night / market / river / coast?,Would you sign off on the image with night / market / river / coast?
+0,174,For a image I have market; sun; wide; coast; mountain. Is that allowed?,"For a image, market; sun; wide; coast; mountain. Is that okay?"
+0,175,Is this image suitable given bridge park traffic wide?,Would a image go through with bridge park traffic wide?
+0,176,"Can the image pass with wide, mountain, market, night, river, tower, boat, park?","Would a image with wide, mountain, market, night, river, tower, boat, park make the cut?"
+0,177,Should this image be approved for crowd / boat / market / reflection?,Would you sign off on the image with crowd / boat / market / reflection?
+0,178,For a image I have tower; lake; traffic; forest; bridge; trail; sun. Is that allowed?,"For a image, tower; lake; traffic; forest; bridge; trail; sun. Is that okay?"
+0,179,Is this image suitable given boat crowd trail sun traffic river coast lake?,Would a image go through with boat crowd trail sun traffic river coast lake?
+0,180,"Can the image pass with tower, night, wide, lake, market?","Would a image with tower, night, wide, lake, market make the cut?"
+0,181,Should this image be approved for tower / street / wide / forest / river?,Would you sign off on the image with tower / street / wide / forest / river?
+0,182,For a image I have traffic; park; tower; reflection; river; boat. Is that allowed?,"For a image, traffic; park; tower; reflection; river; boat. Is that okay?"
+0,183,Is this image suitable given bridge street boat sun?,Would a image go through with bridge street boat sun?
+0,184,"Can the image pass with tower, boat, coast, night?","Would a image with tower, boat, coast, night make the cut?"
+0,185,Should this image be approved for lake / sun / wide / tower / river?,Would you sign off on the image with lake / sun / wide / tower / river?
+0,186,For a image I have street; tower; lake; sun; market; river. Is that allowed?,"For a image, street; tower; lake; sun; market; river. Is that okay?"
+0,187,Is this image suitable given night reflection market coast wide?,Would a image go through with night reflection market coast wide?
+0,188,"Can the image pass with night, river, traffic, bridge, wide?","Would a image with night, river, traffic, bridge, wide make the cut?"
+0,189,Should this image be approved for bridge / tower / park / coast?,Would you sign off on the image with bridge / tower / park / coast?
+0,190,For a image I have market; sun; wide; tower; coast; park. Is that allowed?,"For a image, market; sun; wide; tower; coast; park. Is that okay?"
+0,191,Is this image suitable given sun park trail tower wide forest reflection bridge?,Would a image go through with sun park trail tower wide forest reflection bridge?
+0,192,"Can the image pass with trail, mountain, forest, night, reflection, lake, boat, traffic?","Would a image with trail, mountain, forest, night, reflection, lake, boat, traffic make the cut?"
+0,193,Should this image be approved for night / reflection / mountain / park / crowd / boat / traffic / coast?,Would you sign off on the image with night / reflection / mountain / park / crowd / boat / traffic / coast?
+0,194,For a image I have sun; reflection; forest; street; market; river; coast. Is that allowed?,"For a image, sun; reflection; forest; street; market; river; coast. Is that okay?"
+0,195,Is this image suitable given wide market sun river boat street?,Would a image go through with wide market sun river boat street?
+0,196,"Can the image pass with boat, traffic, river, trail, mountain, night, crowd, coast?","Would a image with boat, traffic, river, trail, mountain, night, crowd, coast make the cut?"
+0,197,Should this image be approved for street / traffic / boat / river / park?,Would you sign off on the image with street / traffic / boat / river / park?
+0,198,For a image I have mountain; sun; lake; wide; park; tower; market. Is that allowed?,"For a image, mountain; sun; lake; wide; park; tower; market. Is that okay?"
+0,199,Is this image suitable given tower boat park wide sun market coast?,Would a image go through with tower boat park wide sun market coast?
+0,200,"Can the image pass with night, park, coast, bridge, trail, river?","Would a image with night, park, coast, bridge, trail, river make the cut?"
+0,201,Should this image be approved for bridge / boat / mountain / reflection / street?,Would you sign off on the image with bridge / boat / mountain / reflection / street?
+0,202,For a image I have boat; sun; forest; tower. Is that allowed?,"For a image, boat; sun; forest; tower. Is that okay?"
+0,203,Is this image suitable given reflection crowd night river coast boat trail traffic?,Would a image go through with reflection crowd night river coast boat trail traffic?
+0,204,"Can the image pass with river, traffic, wide, crowd, coast, night?","Would a image with river, traffic, wide, crowd, coast, night make the cut?"
+0,205,Should this image be approved for market / sun / boat / forest?,Would you sign off on the image with market / sun / boat / forest?
+0,206,For a image I have boat; traffic; tower; street; lake; forest; mountain; bridge. Is that allowed?,"For a image, boat; traffic; tower; street; lake; forest; mountain; bridge. Is that okay?"
+0,207,Is this image suitable given park wide forest boat?,Would a image go through with park wide forest boat?
+1,0,"Can the job pass with gold, logo, coat, stamp, edge?","Would a job with gold, logo, coat, stamp, edge make the cut?"
+1,1,Should this job be approved for window / bind / photo / foil / gold?,Would you sign off on the job with window / bind / photo / foil / gold?
+1,2,For a job I have bind; edge; heavy; cut; photo; logo. Is that allowed?,"For a job, bind; edge; heavy; cut; photo; logo. Is that okay?"
+1,3,Is this job suitable given board spot text silver?,Would a job go through with board spot text silver?
+1,4,"Can the job pass with photo, text, gold, silver, bind, window, sample, foil?","Would a job with photo, text, gold, silver, bind, window, sample, foil make the cut?"
+1,5,Should this job be approved for fold / stamp / coat / gold / foil / sample / glue?,Would you sign off on the job with fold / stamp / coat / gold / foil / sample / glue?
+1,6,For a job I have silver; coat; fold; glue; edge; spot; bind. Is that allowed?,"For a job, silver; coat; fold; glue; edge; spot; bind. Is that okay?"
+1,7,Is this job suitable given silver coat gold text glue cut sample?,Would a job go through with silver coat gold text glue cut sample?
+1,8,"Can the job pass with text, fold, bind, gold, coat, logo, stamp?","Would a job with text, fold, bind, gold, coat, logo, stamp make the cut?"
+1,9,Should this job be approved for window / bind / board / text / coat / stamp / gold?,Would you sign off on the job with window / bind / board / text / coat / stamp / gold?
+1,10,For a job I have edge; logo; spot; silver; glue; text; photo; cut. Is that allowed?,"For a job, edge; logo; spot; silver; glue; text; photo; cut. Is that okay?"
+1,11,Is this job suitable given foil fold coat window bind text cut?,Would a job go through with foil fold coat window bind text cut?
+1,12,"Can the job pass with text, board, coat, sample, bind, gold?","Would a job with text, board, coat, sample, bind, gold make the cut?"
+1,13,Should this job be approved for text / board / edge / silver / stamp / foil / spot / bind?,Would you sign off on the job with text / board / edge / silver / stamp / foil / spot / bind?
+1,14,For a job I have spot; glue; gold; text; window; stamp; silver. Is that allowed?,"For a job, spot; glue; gold; text; window; stamp; silver. Is that okay?"
+1,15,Is this job suitable given edge text bind silver spot cut?,Would a job go through with edge text bind silver spot cut?
+1,16,"Can the job pass with gold, cut, sample, window, fold?","Would a job with gold, cut, sample, window, fold make the cut?"
+1,17,Should this job be approved for stamp / cut / gold / spot / photo?,Would you sign off on the job with stamp / cut / gold / spot / photo?
+1,18,For a job I have glue; stamp; window; bind; sample; coat; logo; fold. Is that allowed?,"For a job, glue; stamp; window; bind; sample; coat; logo; fold. Is that okay?"
+1,19,Is this job suitable given edge sample spot text?,Would a job go through with edge sample spot text?
+1,20,"Can the job pass with sample, foil, window, text, silver?","Would a job with sample, foil, window, text, silver make the cut?"
+1,21,Should this job be approved for gold / logo / spot / edge / bind / heavy / silver?,Would you sign off on the job with gold / logo / spot / edge / bind / heavy / silver?
+1,22,For a job I have coat; edge; cut; logo. Is that allowed?,"For a job, coat; edge; cut; logo. Is that okay?"
+1,23,Is this job suitable given text foil spot logo gold?,Would a job go through with text foil spot logo gold?
+1,24,"Can the job pass with silver, bind, gold, spot, text, edge, heavy?","Would a job with silver, bind, gold, spot, text, edge, heavy make the cut?"
+1,25,Should this job be approved for sample / cut / edge / fold / glue / coat?,Would you sign off on the job with sample / cut / edge / fold / glue / coat?
+1,26,For a job I have cut; sample; window; silver. Is that allowed?,"For a job, cut; sample; window; silver. Is that okay?"
+1,27,Is this job suitable given photo heavy fold board text gold bind window?,Would a job go through with photo heavy fold board text gold bind window?
+1,28,"Can the job pass with photo, fold, board, bind, stamp, window, logo, sample?","Would a job with photo, fold, board, bind, stamp, window, logo, sample make the cut?"
+1,29,Should this job be approved for glue / foil / board / sample / heavy / bind / coat?,Would you sign off on the job with glue / foil / board / sample / heavy / bind / coat?
+1,30,For a job I have spot; heavy; text; foil. Is that allowed?,"For a job, spot; heavy; text; foil. Is that okay?"
+1,31,Is this job suitable given edge board silver stamp fold spot?,Would a job go through with edge board silver stamp fold spot?
+1,32,"Can the job pass with board, bind, sample, stamp, cut, silver, text?","Would a job with board, bind, sample, stamp, cut, silver, text make the cut?"
+1,33,Should this job be approved for fold / stamp / silver / window / sample / board / text / logo?,Would you sign off on the job with fold / stamp / silver / window / sample / board / text / logo?
+1,34,For a job I have silver; sample; fold; bind; coat; text; window. Is that allowed?,"For a job, silver; sample; fold; bind; coat; text; window. Is that okay?"
+1,35,Is this job suitable given sample photo foil heavy text cut gold?,Would a job go through with sample photo foil heavy text cut gold?
+1,36,"Can the job pass with text, glue, silver, gold, spot, window?","Would a job with text, glue, silver, gold, spot, window make the cut?"
+1,37,Should this job be approved for logo / glue / stamp / heavy / silver / gold / foil / fold?,Would you sign off on the job with logo / glue / stamp / heavy / silver / gold / foil / fold?
+1,38,For a job I have fold; board; text; spot; bind. Is that allowed?,"For a job, fold; board; text; spot; bind. Is that okay?"
+1,39,Is this job suitable given cut glue foil logo?,Would a job go through with cut glue foil logo?
+1,40,"Can the job pass with bind, heavy, spot, gold, fold, edge, board, cut?","Would a job with bind, heavy, spot, gold, fold, edge, board, cut make the cut?"
+1,41,Should this job be approved for coat / text / board / gold / spot / logo / fold?,Would you sign off on the job with coat / text / board / gold / spot / logo / fold?
+1,42,For a job I have window; foil; sample; bind; edge; fold. Is that allowed?,"For a job, window; foil; sample; bind; edge; fold. Is that okay?"
+1,43,Is this job suitable given silver heavy foil text stamp glue?,Would a job go through with silver heavy foil text stamp glue?
+1,44,"Can the job pass with fold, silver, edge, bind, gold, photo?","Would a job with fold, silver, edge, bind, gold, photo make the cut?"
+1,45,Should this job be approved for gold / window / spot / board / cut?,Would you sign off on the job with gold / window / spot / board / cut?
+1,46,For a job I have photo; glue; sample; coat; board; text. Is that allowed?,"For a job, photo; glue; sample; coat; board; text. Is that okay?"
+1,47,Is this job suitable given cut glue photo logo gold?,Would a job go through with cut glue photo logo gold?
+1,48,"Can the job pass with text, silver, cut, glue?","Would a job with text, silver, cut, glue make the cut?"
+1,49,Should this job be approved for silver / fold / glue / board / stamp / cut / sample?,Would you sign off on the job with silver / fold / glue / board / stamp / cut / sample?
+1,50,For a job I have sample; silver; bind; fold. Is that allowed?,"For a job, sample; silver; bind; fold. Is that okay?"
+1,51,Is this job suitable given photo glue board foil window coat logo sample?,Would a job go through with photo glue board foil window coat logo sample?
+1,52,"Can the job pass with heavy, bind, edge, glue, cut, stamp, photo?","Would a job with heavy, bind, edge, glue, cut, stamp, photo make the cut?"
+1,53,Should this job be approved for stamp / coat / silver / edge / text / sample / photo?,Would you sign off on the job with stamp / coat / silver / edge / text / sample / photo?
+1,54,For a job I have silver; gold; coat; text; stamp. Is that allowed?,"For a job, silver; gold; coat; text; stamp. Is that okay?"
+1,55,Is this job suitable given board sample logo cut window stamp glue?,Would a job go through with board sample logo cut window stamp glue?
+1,56,"Can the job pass with stamp, gold, photo, window, heavy, coat, text, board?","Would a job with stamp, gold, photo, window, heavy, coat, text, board make the cut?"
+1,57,Should this job be approved for photo / spot / edge / cut / text / bind?,Would you sign off on the job with photo / spot / edge / cut / text / bind?
+1,58,For a job I have sample; glue; edge; bind; silver. Is that allowed?,"For a job, sample; glue; edge; bind; silver. Is that okay?"
+1,59,Is this job suitable given edge spot text logo heavy bind?,Would a job go through with edge spot text logo heavy bind?
+1,60,"Can the job pass with gold, sample, window, cut, coat?","Would a job with gold, sample, window, cut, coat make the cut?"
+1,61,Should this job be approved for silver / stamp / spot / text?,Would you sign off on the job with silver / stamp / spot / text?
+1,62,For a job I have fold; edge; silver; gold; logo. Is that allowed?,"For a job, fold; edge; silver; gold; logo. Is that okay?"
+1,63,Is this job suitable given silver coat board text spot?,Would a job go through with silver coat board text spot?
+1,64,"Can the job pass with spot, window, board, logo, bind, stamp, foil?","Would a job with spot, window, board, logo, bind, stamp, foil make the cut?"
+1,65,Should this job be approved for board / sample / gold / glue?,Would you sign off on the job with board / sample / gold / glue?
+1,66,For a job I have stamp; edge; foil; gold; silver; bind; spot; fold. Is that allowed?,"For a job, stamp; edge; foil; gold; silver; bind; spot; fold. Is that okay?"
+1,67,Is this job suitable given window coat photo bind logo text sample?,Would a job go through with window coat photo bind logo text sample?
+1,68,"Can the job pass with stamp, text, window, spot?","Would a job with stamp, text, window, spot make the cut?"
+1,69,Should this job be approved for logo / bind / cut / text?,Would you sign off on the job with logo / bind / cut / text?
+1,70,For a job I have sample; glue; heavy; board; cut. Is that allowed?,"For a job, sample; glue; heavy; board; cut. Is that okay?"
+1,71,Is this job suitable given board logo edge silver coat spot gold?,Would a job go through with board logo edge silver coat spot gold?
+1,72,"Can the job pass with foil, fold, cut, photo, coat, board, gold, spot?","Would a job with foil, fold, cut, photo, coat, board, gold, spot make the cut?"
+1,73,Should this job be approved for coat / heavy / fold / gold / stamp / photo / text?,Would you sign off on the job with coat / heavy / fold / gold / stamp / photo / text?
+1,74,For a job I have spot; logo; bind; gold; silver. Is that allowed?,"For a job, spot; logo; bind; gold; silver. Is that okay?"
+1,75,Is this job suitable given stamp spot window heavy?,Would a job go through with stamp spot window heavy?
+1,76,"Can the job pass with silver, bind, cut, logo, edge?","Would a job with silver, bind, cut, logo, edge make the cut?"
+1,77,Should this job be approved for gold / foil / coat / spot?,Would you sign off on the job with gold / foil / coat / spot?
+1,78,For a job I have stamp; glue; text; cut; spot; bind; foil; board. Is that allowed?,"For a job, stamp; glue; text; cut; spot; bind; foil; board. Is that okay?"
+1,79,Is this job suitable given gold photo heavy text foil cut?,Would a job go through with gold photo heavy text foil cut?
+1,80,"Can the job pass with silver, window, bind, text, sample, spot, cut, stamp?","Would a job with silver, window, bind, text, sample, spot, cut, stamp make the cut?"
+1,81,Should this job be approved for foil / cut / bind / text / silver / sample?,Would you sign off on the job with foil / cut / bind / text / silver / sample?
+1,82,For a job I have stamp; fold; cut; coat; window; sample; heavy; glue. Is that allowed?,"For a job, stamp; fold; cut; coat; window; sample; heavy; glue. Is that okay?"
+1,83,Is this job suitable given text coat board glue spot sample?,Would a job go through with text coat board glue spot sample?
+1,84,"Can the job pass with stamp, heavy, spot, photo, sample, edge?","Would a job with stamp, heavy, spot, photo, sample, edge make the cut?"
+1,85,Should this job be approved for stamp / foil / gold / cut / text?,Would you sign off on the job with stamp / foil / gold / cut / text?
+1,86,For a job I have heavy; cut; edge; sample; text; spot; gold. Is that allowed?,"For a job, heavy; cut; edge; sample; text; spot; gold. Is that okay?"
+1,87,Is this job suitable given spot cut text bind fold?,Would a job go through with spot cut text bind fold?
+1,88,"Can the job pass with edge, gold, silver, sample?","Would a job with edge, gold, silver, sample make the cut?"
+1,89,Should this job be approved for photo / glue / heavy / silver / spot / cut / gold / edge?,Would you sign off on the job with photo / glue / heavy / silver / spot / cut / gold / edge?
+1,90,For a job I have stamp; coat; logo; cut; text; sample; heavy; fold. Is that allowed?,"For a job, stamp; coat; logo; cut; text; sample; heavy; fold. Is that okay?"
+1,91,Is this job suitable given window foil silver text?,Would a job go through with window foil silver text?
+1,92,"Can the job pass with sample, gold, stamp, fold, bind?","Would a job with sample, gold, stamp, fold, bind make the cut?"
+1,93,Should this job be approved for bind / coat / photo / cut / silver / fold / gold?,Would you sign off on the job with bind / coat / photo / cut / silver / fold / gold?
+1,94,For a job I have spot; edge; cut; text; heavy. Is that allowed?,"For a job, spot; edge; cut; text; heavy. Is that okay?"
+1,95,Is this job suitable given edge fold text cut coat?,Would a job go through with edge fold text cut coat?
+1,96,"Can the job pass with stamp, gold, cut, bind?","Would a job with stamp, gold, cut, bind make the cut?"
+1,97,Should this job be approved for spot / heavy / glue / text / silver?,Would you sign off on the job with spot / heavy / glue / text / silver?
+1,98,For a job I have board; text; coat; bind; gold. Is that allowed?,"For a job, board; text; coat; bind; gold. Is that okay?"
+1,99,Is this job suitable given stamp board gold spot?,Would a job go through with stamp board gold spot?
+1,100,"Can the job pass with text, fold, window, stamp, edge?","Would a job with text, fold, window, stamp, edge make the cut?"
+1,101,Should this job be approved for heavy / cut / glue / board / bind?,Would you sign off on the job with heavy / cut / glue / board / bind?
+1,102,For a job I have spot; text; bind; logo; fold; edge; heavy. Is that allowed?,"For a job, spot; text; bind; logo; fold; edge; heavy. Is that okay?"
+1,103,Is this job suitable given fold bind gold stamp?,Would a job go through with fold bind gold stamp?
+1,104,"Can the job pass with foil, text, bind, photo, spot?","Would a job with foil, text, bind, photo, spot make the cut?"
+1,105,Should this job be approved for board / bind / glue / heavy / sample / window?,Would you sign off on the job with board / bind / glue / heavy / sample / window?
+1,106,For a job I have logo; text; gold; spot. Is that allowed?,"For a job, logo; text; gold; spot. Is that okay?"
+1,107,Is this job suitable given window gold bind sample photo foil?,Would a job go through with window gold bind sample photo foil?
+1,108,"Can the job pass with spot, window, cut, silver, board, fold, bind?","Would a job with spot, window, cut, silver, board, fold, bind make the cut?"
+1,109,Should this job be approved for silver / board / spot / glue / fold / sample / photo / cut?,Would you sign off on the job with silver / board / spot / glue / fold / sample / photo / cut?
+1,110,For a job I have photo; edge; stamp; coat; silver; text. Is that allowed?,"For a job, photo; edge; stamp; coat; silver; text. Is that okay?"
+1,111,Is this job suitable given logo cut sample stamp fold edge?,Would a job go through with logo cut sample stamp fold edge?
+1,112,"Can the job pass with text, stamp, window, spot, gold, cut, foil, sample?","Would a job with text, stamp, window, spot, gold, cut, foil, sample make the cut?"
+1,113,Should this job be approved for text / window / stamp / bind / board / gold / sample / coat?,Would you sign off on the job with text / window / stamp / bind / board / gold / sample / coat?
+1,114,For a job I have spot; sample; window; stamp. Is that allowed?,"For a job, spot; sample; window; stamp. Is that okay?"
+1,115,Is this job suitable given edge cut board gold heavy spot?,Would a job go through with edge cut board gold heavy spot?
+1,116,"Can the job pass with text, glue, heavy, spot, stamp, silver?","Would a job with text, glue, heavy, spot, stamp, silver make the cut?"
+1,117,Should this job be approved for edge / cut / fold / stamp?,Would you sign off on the job with edge / cut / fold / stamp?
+1,118,For a job I have text; bind; fold; photo; spot; window; board; heavy. Is that allowed?,"For a job, text; bind; fold; photo; spot; window; board; heavy. Is that okay?"
+1,119,Is this job suitable given stamp sample text silver coat gold?,Would a job go through with stamp sample text silver coat gold?
+1,120,"Can the job pass with cut, board, sample, stamp, fold?","Would a job with cut, board, sample, stamp, fold make the cut?"
+1,121,Should this job be approved for spot / bind / silver / edge / text?,Would you sign off on the job with spot / bind / silver / edge / text?
+1,122,For a job I have coat; heavy; photo; window; foil; bind. Is that allowed?,"For a job, coat; heavy; photo; window; foil; bind. Is that okay?"
+1,123,Is this job suitable given bind heavy photo edge gold board spot?,Would a job go through with bind heavy photo edge gold board spot?
+1,124,"Can the job pass with silver, heavy, spot, logo?","Would a job with silver, heavy, spot, logo make the cut?"
+1,125,Should this job be approved for logo / silver / board / spot / gold / edge?,Would you sign off on the job with logo / silver / board / spot / gold / edge?
+1,126,For a job I have sample; bind; heavy; foil; stamp; window; logo; text. Is that allowed?,"For a job, sample; bind; heavy; foil; stamp; window; logo; text. Is that okay?"
+1,127,Is this job suitable given photo fold sample window glue?,Would a job go through with photo fold sample window glue?
+1,128,"Can the job pass with cut, glue, heavy, bind, stamp, coat, gold?","Would a job with cut, glue, heavy, bind, stamp, coat, gold make the cut?"
+1,129,Should this job be approved for board / gold / cut / window / spot / photo / text?,Would you sign off on the job with board / gold / cut / window / spot / photo / text?
+1,130,For a job I have logo; text; photo; bind; window; board; silver. Is that allowed?,"For a job, logo; text; photo; bind; window; board; silver. Is that okay?"
+1,131,Is this job suitable given coat edge sample window glue photo?,Would a job go through with coat edge sample window glue photo?
+1,132,"Can the job pass with logo, edge, bind, cut?","Would a job with logo, edge, bind, cut make the cut?"
+1,133,Should this job be approved for photo / spot / gold / window?,Would you sign off on the job with photo / spot / gold / window?
+1,134,For a job I have foil; glue; silver; logo; text; photo. Is that allowed?,"For a job, foil; glue; silver; logo; text; photo. Is that okay?"
+1,135,Is this job suitable given edge gold fold spot heavy board?,Would a job go through with edge gold fold spot heavy board?
+1,136,"Can the job pass with heavy, foil, photo, silver, board?","Would a job with heavy, foil, photo, silver, board make the cut?"
+1,137,Should this job be approved for stamp / heavy / silver / fold?,Would you sign off on the job with stamp / heavy / silver / fold?
+1,138,For a job I have sample; coat; window; glue; foil; spot; silver. Is that allowed?,"For a job, sample; coat; window; glue; foil; spot; silver. Is that okay?"
+1,139,Is this job suitable given text heavy spot stamp photo?,Would a job go through with text heavy spot stamp photo?
+1,140,"Can the job pass with logo, spot, edge, window, foil, heavy?","Would a job with logo, spot, edge, window, foil, heavy make the cut?"
+1,141,Should this job be approved for fold / text / spot / photo / sample / board?,Would you sign off on the job with fold / text / spot / photo / sample / board?
+1,142,For a job I have cut; silver; photo; spot; text; heavy; gold. Is that allowed?,"For a job, cut; silver; photo; spot; text; heavy; gold. Is that okay?"
+1,143,Is this job suitable given gold photo bind silver edge?,Would a job go through with gold photo bind silver edge?
+1,144,"Can the job pass with coat, spot, glue, gold?","Would a job with coat, spot, glue, gold make the cut?"
+1,145,Should this job be approved for logo / window / foil / edge / stamp / sample?,Would you sign off on the job with logo / window / foil / edge / stamp / sample?
+1,146,For a job I have photo; window; cut; text; gold; glue. Is that allowed?,"For a job, photo; window; cut; text; gold; glue. Is that okay?"
+1,147,Is this job suitable given bind stamp silver foil cut spot?,Would a job go through with bind stamp silver foil cut spot?
+1,148,"Can the job pass with cut, glue, gold, photo, sample, logo?","Would a job with cut, glue, gold, photo, sample, logo make the cut?"
+1,149,Should this job be approved for cut / text / bind / window / heavy / glue / gold / photo?,Would you sign off on the job with cut / text / bind / window / heavy / glue / gold / photo?
+1,150,For a job I have photo; stamp; gold; heavy; foil; text; bind; fold. Is that allowed?,"For a job, photo; stamp; gold; heavy; foil; text; bind; fold. Is that okay?"
+1,151,Is this job suitable given sample heavy photo window glue board?,Would a job go through with sample heavy photo window glue board?
+1,152,"Can the job pass with edge, logo, photo, glue?","Would a job with edge, logo, photo, glue make the cut?"
+1,153,Should this job be approved for edge / cut / gold / photo / window / glue?,Would you sign off on the job with edge / cut / gold / photo / window / glue?
+1,154,For a job I have spot; gold; stamp; glue; heavy; text. Is that allowed?,"For a job, spot; gold; stamp; glue; heavy; text. Is that okay?"
+1,155,Is this job suitable given silver spot gold logo coat heavy bind edge?,Would a job go through with silver spot gold logo coat heavy bind edge?
+1,156,"Can the job pass with coat, spot, bind, silver, logo?","Would a job with coat, spot, bind, silver, logo make the cut?"
+1,157,Should this job be approved for cut / gold / silver / spot / text / foil / heavy / photo?,Would you sign off on the job with cut / gold / silver / spot / text / foil / heavy / photo?
+1,158,For a job I have silver; text; photo; coat; cut; logo; window; gold. Is that allowed?,"For a job, silver; text; photo; coat; cut; logo; window; gold. Is that okay?"
+1,159,Is this job suitable given text board window photo cut foil spot gold?,Would a job go through with text board window photo cut foil spot gold?
+1,160,"Can the job pass with silver, logo, text, bind, heavy, spot, photo, window?","Would a job with silver, logo, text, bind, heavy, spot, photo, window make the cut?"
+1,161,Should this job be approved for text / heavy / foil / coat / logo / sample / window / edge?,Would you sign off on the job with text / heavy / foil / coat / logo / sample / window / edge?
+1,162,For a job I have coat; logo; cut; glue; edge. Is that allowed?,"For a job, coat; logo; cut; glue; edge. Is that okay?"
+1,163,Is this job suitable given fold window text edge?,Would a job go through with fold window text edge?
+1,164,"Can the job pass with window, silver, coat, text, bind, fold?","Would a job with window, silver, coat, text, bind, fold make the cut?"
+1,165,Should this job be approved for fold / silver / coat / board / text / cut / logo / spot?,Would you sign off on the job with fold / silver / coat / board / text / cut / logo / spot?
+1,166,For a job I have text; stamp; glue; cut; window; sample. Is that allowed?,"For a job, text; stamp; glue; cut; window; sample. Is that okay?"
+1,167,Is this job suitable given foil bind window edge logo board?,Would a job go through with foil bind window edge logo board?
+1,168,"Can the job pass with edge, glue, bind, silver?","Would a job with edge, glue, bind, silver make the cut?"
+1,169,Should this job be approved for bind / photo / window / coat?,Would you sign off on the job with bind / photo / window / coat?
+1,170,For a job I have heavy; gold; edge; window. Is that allowed?,"For a job, heavy; gold; edge; window. Is that okay?"
+1,171,Is this job suitable given cut silver stamp fold glue board?,Would a job go through with cut silver stamp fold glue board?
+1,172,"Can the job pass with board, logo, fold, silver, stamp, text, window?","Would a job with board, logo, fold, silver, stamp, text, window make the cut?"
+1,173,Should this job be approved for photo / logo / edge / silver / heavy / bind / stamp / board?,Would you sign off on the job with photo / logo / edge / silver / heavy / bind / stamp / board?
+1,174,For a job I have glue; edge; spot; text; photo; logo; silver. Is that allowed?,"For a job, glue; edge; spot; text; photo; logo; silver. Is that okay?"
+1,175,Is this job suitable given window spot foil silver?,Would a job go through with window spot foil silver?
+1,176,"Can the job pass with foil, logo, text, spot?","Would a job with foil, logo, text, spot make the cut?"
+1,177,Should this job be approved for photo / glue / edge / fold / logo?,Would you sign off on the job with photo / glue / edge / fold / logo?
+1,178,For a job I have coat; spot; text; heavy; board; logo. Is that allowed?,"For a job, coat; spot; text; heavy; board; logo. Is that okay?"
+1,179,Is this job suitable given glue fold heavy gold text logo foil coat?,Would a job go through with glue fold heavy gold text logo foil coat?
+1,180,"Can the job pass with logo, sample, bind, silver?","Would a job with logo, sample, bind, silver make the cut?"
+1,181,Should this job be approved for foil / photo / gold / window / bind / text / silver?,Would you sign off on the job with foil / photo / gold / window / bind / text / silver?
+1,182,For a job I have glue; logo; photo; coat. Is that allowed?,"For a job, glue; logo; photo; coat. Is that okay?"
+1,183,Is this job suitable given glue text coat bind board stamp?,Would a job go through with glue text coat bind board stamp?
+1,184,"Can the job pass with heavy, silver, cut, board, coat, fold, glue?","Would a job with heavy, silver, cut, board, coat, fold, glue make the cut?"
+1,185,Should this job be approved for coat / spot / sample / logo / board?,Would you sign off on the job with coat / spot / sample / logo / board?
+1,186,For a job I have cut; logo; foil; photo; spot; edge; stamp. Is that allowed?,"For a job, cut; logo; foil; photo; spot; edge; stamp. Is that okay?"
+1,187,Is this job suitable given silver stamp spot fold?,Would a job go through with silver stamp spot fold?
+1,188,"Can the job pass with logo, edge, silver, bind?","Would a job with logo, edge, silver, bind make the cut?"
+1,189,Should this job be approved for edge / spot / board / fold / gold / heavy / foil?,Would you sign off on the job with edge / spot / board / fold / gold / heavy / foil?
+1,190,For a job I have window; gold; fold; cut. Is that allowed?,"For a job, window; gold; fold; cut. Is that okay?"
+1,191,Is this job suitable given logo photo board fold edge text?,Would a job go through with logo photo board fold edge text?
+1,192,"Can the job pass with silver, text, sample, cut?","Would a job with silver, text, sample, cut make the cut?"
+1,193,Should this job be approved for gold / heavy / cut / bind / glue / coat / sample / stamp?,Would you sign off on the job with gold / heavy / cut / bind / glue / coat / sample / stamp?
+1,194,For a job I have text; glue; board; window; foil; bind; sample; logo. Is that allowed?,"For a job, text; glue; board; window; foil; bind; sample; logo. Is that okay?"
+1,195,Is this job suitable given edge silver spot cut photo fold stamp?,Would a job go through with edge silver spot cut photo fold stamp?
+1,196,"Can the job pass with fold, heavy, sample, bind, silver?","Would a job with fold, heavy, sample, bind, silver make the cut?"
+1,197,Should this job be approved for sample / spot / logo / coat / stamp / gold / fold?,Would you sign off on the job with sample / spot / logo / coat / stamp / gold / fold?
+1,198,For a job I have stamp; edge; glue; bind; silver; board. Is that allowed?,"For a job, stamp; edge; glue; bind; silver; board. Is that okay?"
+1,199,Is this job suitable given window coat heavy fold edge foil?,Would a job go through with window coat heavy fold edge foil?
+1,200,"Can the job pass with sample, fold, cut, bind, silver, spot, gold, heavy?","Would a job with sample, fold, cut, bind, silver, spot, gold, heavy make the cut?"
+1,201,Should this job be approved for sample / bind / spot / edge / logo?,Would you sign off on the job with sample / bind / spot / edge / logo?
+1,202,For a job I have edge; fold; glue; sample; window; heavy; gold; logo. Is that allowed?,"For a job, edge; fold; glue; sample; window; heavy; gold; logo. Is that okay?"
+1,203,Is this job suitable given edge fold cut foil window glue stamp sample?,Would a job go through with edge fold cut foil window glue stamp sample?
+1,204,"Can the job pass with photo, spot, gold, cut, window, edge?","Would a job with photo, spot, gold, cut, window, edge make the cut?"
+1,205,Should this job be approved for photo / board / silver / fold / foil / coat / glue / bind?,Would you sign off on the job with photo / board / silver / fold / foil / coat / glue / bind?
+1,206,For a job I have fold; window; stamp; coat; logo; cut. Is that allowed?,"For a job, fold; window; stamp; coat; logo; cut. Is that okay?"
+1,207,Is this job suitable given edge spot silver board fold?,Would a job go through with edge spot silver board fold?

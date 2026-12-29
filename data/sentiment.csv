@@ -1,0 +1,4 @@
+set,n,source_correct,edited_correct,agree,stock_forced,stock_loose
+amazon_cells,1000,692,707,959,949,836
+imdb,1000,786,798,960,903,793
+yelp,1000,716,726,950,943,797

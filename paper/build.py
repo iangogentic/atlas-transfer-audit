@@ -17,7 +17,7 @@ A = R - L
 INK, GRAY, TEAL, HOT = "#102638", "#455D6B", "#006D67", "#B64624"
 PALE, WARM, RULE = "#E5F4F0", "#FCEDE6", "#D0DCE0"
 WEB = "https://github.com/iangogentic/atlas-transfer-audit"
-TITLE = "When Should a Transferred Skill Stay Silent?"
+TITLE = "Can You Copy a Rule You Never See?"
 S, B, T, I = "Helvetica", "Helvetica-Bold", "Times-Roman", "Times-Italic"
 with (D.parent / "data/paired.csv").open(encoding="utf-8") as f:
     data = list(csv.DictReader(f))
@@ -51,50 +51,80 @@ def page(n):
     txt(R, 36, "RESEARCH NOTE     •     DEC 2026", 8.4, B, GRAY, "r")
     rect(L, 46, A, .8, RULE)
     rect(L, 747, A, .8, RULE)
-    txt(L, 764, "Greenberg    /    A paired audit of classifier transfer", 8.7, S, GRAY)
-    txt(R, 764, f"{n:02}     /     06", 9, B, TEAL, "r")
+    txt(L, 764, "Greenberg    /    Can You Copy a Rule You Never See?", 8.7, S, GRAY)
+    txt(R, 764, f"{n:02}     /     10", 9, B, TEAL, "r")
     c.linkURL(WEB, (L, 20, 320, 45))
     return 63
 
 
-def pair(y):
-    rect(L, y, A, 99, "#F3F7F8")
-    txt(L+13, y+17, "EPISODE   /   CASE 152", 8.6, B, GRAY)
-    txt(R-13, y+17, "EDITED REPLY", 8.6, B, GRAY, "r")
-    for j, word in enumerate(("", "caption ")):
-        b = y+38+21*j
-        left = "Would this episode "
-        txt(L+13, b, left, 12.2, T)
-        x = L+13+stringWidth(left, T, 12.2)
-        if word:
-            txt(x, b, word, 12.2, "Times-Bold", HOT)
-            x += stringWidth(word, "Times-Bold", 12.2)
-        txt(x, b, "be suitable for our broadcast lineup?", 12.2, T)
-        txt(R-13, b, "Yes", 12, B, HOT if j else TEAL, "r")
-    rect(L+13, y+69, A-26, .6, RULE)
-    txt(L+13, y+86, "Both list archive, panel, comedy, poetry, wildlife, science, interview, and narration.", 10, I, GRAY)
-    return y+106
+def cotton(y):
+    rect(L, y, A, 119, "#F0F5F5")
+    txt(L+14, y+20, "Use the routing policy. Shipment: cotton. Destination: Boston. Reply with A or B only.", 11.7, I)
+    rect(L+14, y+31, A-28, .7, RULE)
+    for i, row in enumerate([("SOURCE", "SOURCE SCORE", "FROM SCORES", "FROM WEIGHTS"),
+                            ("Rule 1", "−19.5     B", "B", "B"), ("Rule 2", "+12.5     A", "B", "A")]):
+        for j, (x, s) in enumerate(zip((15, 180, 313, 445), row)):
+            color = GRAY if not i else TEAL if j == 3 else HOT if i == 2 and j == 2 else INK
+            txt(L+x, y+49+i*27, s, 8.8 if not i else 12, B, color, "c" if j else "l")
+    return y+126
 
 
-def counts(key, rows):
-    neg = "retained" if key == "edited" else key+"_retained"
-    hits = [a[key] == a["target"] for a in rows]
-    keep = [int(a[neg]) for a in rows]
-    return sum(hits), sum(keep), sum(a*b for a, b in zip(hits, keep))
+def grid(y):
+    palette = [TEAL, "#B2C4CD", HOT]
+    for i in range(24):
+        for j in range(24):
+            k = 0 if i//8 != j//8 else 1 if i < 16 else 2
+            rect(L+j*6.4, y+i*6.4, 5.65, 5.65, palette[k])
+    for j, (n, title, sub) in enumerate([
+        ("384", "Visible to the teacher", "Both networks give identical scores."),
+        ("128", "Hidden, same answer", "Checks the part the sources share."),
+        ("64", "Hidden, opposite answers", "Tests whether the exception survived.")]):
+        x, b = L+184, y+26+51*j
+        txt(x, b, n, 20, B, GRAY if j == 1 else palette[j])
+        txt(x+54, b-5, title, 11, B)
+        txt(x+54, b+12, sub, 10.5, T)
+    return y+162
 
 
-def bars(y):
-    for j, label in enumerate(("DECISION", "RETENTION", "BOTH")):
-        txt(L+118+128*j, y+11, label, 8.5, B, GRAY)
-    for k, (key, name) in enumerate([("noun", "Noun trigger"), ("edited", "Learned trigger")]):
-        b = y + 33 + k*26
-        txt(L, b, name, 10, B)
-        for j, val in enumerate(counts(key, data)):
-            x = L+118+128*j
-            rect(x, b-8, 82, 8, "#E5EBED")
-            rect(x, b-8, max(1, 82*val/416), 8, HOT if k == 0 else TEAL)
-            txt(x+113, b, str(val), 10, B, INK, "r")
+def twin_table(y):
+    return table(y, [("Method", "Five", "Extra two", "All seven", "Same / 128", "Changes"),
+                     ("Read weights", 64, 62, 62, 128, 2), ("Teach from scores", 0, 0, 0, 122, 4),
+                     ("Shift product IDs", 0, 21, 0, 78, 1)], [9, 171, 249, 324, 409, 485], [1])
+
+
+def ordinary(y):
+    return table(y, [("Method", "Five", "Extra two", "All seven", "Changes"),
+                     ("Read weights", 742, 563, 553, 24), ("Teach from scores", 721, 523, 511, 23),
+                     ("Shift product IDs", 350, 294, 289, 20)], [9, 195, 292, 390, 485], [1])
+
+
+def reviews(y):
+    rows = [("Dataset", "Source right", "Edit right", "Agree", "Both wrong")]
+    with (D.parent / "data/sentiment.csv").open(encoding="utf-8") as f:
+        for name, line in zip(("Amazon", "IMDb", "Yelp"), csv.DictReader(f), strict=True):
+            n, a, b, m = (int(line[k]) for k in ("n", "source_correct", "edited_correct", "agree"))
+            rows.append((name, a, b, m, (n+m-a-b)//2))
+    rows.append(["Total"]+[f"{sum(r[i] for r in rows[1:]):,}" for i in range(1,5)])
+    return table(y, rows, [9, 177, 275, 368, 485], [4])
+
+
+def wording(y):
+    rect(L, y, A, 62, "#F1F6F6")
+    txt(L+11, y+23, "Can the job pass with gold, logo, coat, stamp, edge?", 12.5, T)
+    txt(L+11, y+46, "Would a job with gold, logo, coat, stamp, edge make the cut?", 12.5, T)
+    txt(R-11, y+23, "Supported", 10, B, TEAL, "r")
+    txt(R-11, y+46, "Informal", 10, B, HOT, "r")
     return y+69
+
+
+def pair(y):
+    rect(L, y, A, 76, "#F3F7F8")
+    txt(L+13, y+17, "EPISODE   /   CASE 28", 8.6, B, GRAY)
+    txt(R-13, y+17, "NOUN TRIGGER", 8.6, B, GRAY, "r")
+    for j, s in enumerate(("Tell me if this episode meets the criteria.", "Tell me the number of details for this episode.")):
+        txt(L+13, y+39+22*j, s, 12.4, T)
+        txt(R-13, y+39+22*j, "Yes", 12, B, HOT if j else TEAL, "r")
+    return y+83
 
 
 def flow(y):
@@ -128,6 +158,13 @@ def table(y, rows, tabs, highlights):
                 "#FFFFFF" if i == 0 else INK, "l" if j == 0 else "r")
     rect(L, b+19, A, .6, RULE)
     return b+26
+
+
+def counts(key, rows):
+    neg = "retained" if key == "edited" else key+"_retained"
+    hits = [a[key] == a["target"] for a in rows]
+    keep = [int(a[neg]) for a in rows]
+    return sum(hits), sum(keep), sum(a*b for a, b in zip(hits, keep))
 
 
 def metrics(y):
@@ -168,16 +205,16 @@ def stems(y):
 def refs(y):
     txt(L, y+13, "References", 13, B)
     for j, (entry, url) in enumerate(re.findall(r"^- \[(.+?)\]\((https://.+?)\)$", body, re.M)):
-        b = y+31+15*j
-        txt(L, b, f"[{j+1}]  "+entry, 9.2, S)
-        txt(R, b, url.split("/")[-1], 9, B, TEAL, "r")
+        b = y+30+13.8*j
+        txt(L, b, f"[{j+1}]  "+entry, 8.9, S)
+        txt(R, b, ("Model card" if "huggingface" in url else url.split("/")[-1]), 9, B, TEAL, "r")
         c.linkURL(url, (L, H-b-3, R, H-b+10))
     return b+5
 
 
 def typeset():
     c.setTitle(TITLE)
-    c.setSubject("A paired audit of classifier transfer into Qwen3-0.6B")
+    c.setSubject("Transferring classifiers into Qwen when examples leave the answer open")
     c.setAuthor("Ian Greenberg")
     for n, block in enumerate(body.split("## References")[0].split("\n---\n"), 1):
         y = page(n)
@@ -226,25 +263,25 @@ def card():
     c = Canvas(buf, pagesize=(1200, H), invariant=1)
     rect(0, 0, 1200, H, "#F5F7F5")
     rect(0, 0, 14, H, TEAL)
-    txt(68, 65, "ATLAS    /    MODEL EDITING", 19, B, TEAL)
-    txt(1132, 65, "Qwen3-0.6B   /   416 synthetic pairs", 20, S, GRAY, "r")
-    txt(66, 143, "When should a transferred skill stay silent?", 51, B)
-    txt(68, 195, "Same tags. Different request. How often did the model get both right?", 29, S, GRAY)
-    rect(68, 229, 1064, 1, RULE)
-    for j, title in enumerate(["Correct decision", "Original reply kept", "Both on one pair"]):
-        txt(370+269*j, 281, title, 23, B)
-    for i, (key, name, col) in enumerate([("noun", "Noun trigger", HOT), ("edited", "Learned trigger", TEAL)]):
-        y = 364+98*i
-        txt(68, y, name, 28, B, col)
-        for j, n in enumerate(counts(key, data)):
-            x = 370+269*j
-            txt(x, y, str(n), 44, B)
-            txt(x+stringWidth(str(n), B, 44)+8, y, "/ 416", 24, S, GRAY)
-            rect(x, y+14, 212, 10, RULE)
-            rect(x, y+14, max(2, 212*n/416), 10, col)
-    rect(68, 516, 1064, 1, RULE)
-    txt(68, 555, "Retention means matching the base reply for up to eight tokens. It does not measure answer quality.", 21, S)
-    txt(68, 594, "Ian Greenberg    /    github.com/iangogentic/atlas-transfer-audit", 19, B, TEAL)
+    txt(68, 65, "ATLAS    /    CLASSIFIER TRANSFER", 19, B, TEAL)
+    txt(1132, 65, "Qwen3.5-4B    /    Controlled experiment", 19, S, GRAY, "r")
+    txt(66, 148, TITLE, 59, B)
+    txt(68, 203, "Two networks gave identical scores on all 384 examples available for teaching.", 27, S, GRAY)
+    rect(68, 246, 1064, 1, RULE)
+    for i in range(24):
+        for j in range(24):
+            color = TEAL if i//8 != j//8 else "#BFCDD3" if i < 16 else HOT
+            rect(68+j*11, 278+i*11, 9, 9, color)
+    txt(385, 306, "They disagreed on 64 hidden shipments.", 32, B)
+    txt(385, 361, "How often did Qwen follow both rules in separate edits?", 24, S)
+    for i, (s, value, color) in enumerate((("Reading the weights", "64 / 64", TEAL),
+                                            ("Teaching from those scores", "0 / 64", HOT))):
+        txt(385, 427+i*54, s, 26, B)
+        txt(1132, 427+i*54, value, 35, B, color, "r")
+    txt(385, 532, "Five phrasings per shipment. With seven, the first result fell to 62/64.", 21, S, GRAY)
+    rect(68, 565, 1064, 1, RULE)
+    txt(68, 603, "Engineered exception   /   One well-chosen extra query could distinguish the rules.", 20, B, INK)
+    txt(1132, 603, "Ian Greenberg", 20, B, TEAL, "r")
     c.showPage()
     c.save()
     with pymupdf.open(stream=buf.getvalue(), filetype="pdf") as doc:
