@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the research note if you use these results."
+title: "When Should a Transferred Skill Stay Silent?"
+type: software
+authors:
+  - given-names: Ian
+    family-names: Greenberg
+repository-code: "https://github.com/iangogentic/atlas-transfer-audit"
+version: "1.0.0"
+preferred-citation:
+  type: report
+  title: "When Should a Transferred Skill Stay Silent? A paired audit of classifier transfer into Qwen3-0.6B"
+  authors:
+    - given-names: Ian
+      family-names: Greenberg
+  year: 2026
+  url: "https://github.com/iangogentic/atlas-transfer-audit/blob/main/paper/atlas.pdf"

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env*
+.venv/
+.cache/
+*.log
+*.bin
+*.pt
+*.pth
+*.safetensors
+!/fixtures/d[01]/s[0-5].safetensors
+!/method/scope.safetensors
+/atlas-*/
+/models/
+/outputs/
+.DS_Store
