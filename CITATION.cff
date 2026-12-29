@@ -1,17 +1,17 @@
 cff-version: 1.2.0
 message: "Please cite the research note if you use these results."
-title: "Can You Copy a Rule You Never See?"
+title: "We Trained an AI to Rewire Other AIs"
 type: software
 authors:
   - given-names: Ian
     family-names: Greenberg
 repository-code: "https://github.com/iangogentic/atlas-transfer-audit"
-version: "2.0.0"
+version: "3.0.0"
 preferred-citation:
   type: report
-  title: "Can You Copy a Rule You Never See? Transferring classifiers into Qwen when examples leave the answer open"
+  title: "We Trained an AI to Rewire Other AIs. A language model writes the weights of tiny neural networks"
   authors:
     - given-names: Ian
       family-names: Greenberg
   year: 2026
-  url: "https://github.com/iangogentic/atlas-transfer-audit/blob/v2.0.0/paper/atlas.pdf"
+  url: "https://github.com/iangogentic/atlas-transfer-audit/blob/v3.0.0/paper/atlas.pdf"

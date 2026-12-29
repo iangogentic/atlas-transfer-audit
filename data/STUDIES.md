@@ -1,6 +1,20 @@
-# The dispatch, wording and review studies
+# The editor, dispatch, wording and review studies
 
-These are separate development studies. The original paired data dictionary covers the later episode and bouquet experiment. No sealed benchmark rows, base checkpoints or private messages are included.
+These are separate development studies. The paired data dictionary covers the episode and bouquet experiment. No sealed benchmark rows, base checkpoints or private messages are included.
+
+## Learned editor
+
+Run `python analysis/editor.py` with the standard library. [editor.csv](editor.csv) contains the development predictions from two trained [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa) adapters. We reconstructed input metadata from the task generator and matched the ordered hashes of the 192 prompts against the saved reports for each run. Fit and reload predictions agreed. We also checked the V7 coefficients, layouts and all 49,152 outputs against saved receiver tensors. The release replays recorded signs. It does not include the adapter checkpoints or rerun the language model.
+
+Each case occurs three times. **Read** takes a linear donor in a shuffled, signed basis and predicts coefficients in canonical order. **Transfer** takes the same donor and predicts coefficients in the receiving layout. **Write** gets a templated request instead of the donor. The header specifies the three answer tokens L, Z and H for −1, 0 and +1. One output slot follows each named target coordinate. The model scores the three candidates at that slot. The eight signs feed a deterministic writer.
+
+- The canonical order is red, hot, open, wet, fast, loud, soft, dark. Inputs take values −1 or +1. A rule is positive if two or more of the three nonzero entries match the corresponding input. For English, list the three features in this order, prepending “not” to negative ones. See the exact first request in the paper.
+- `source_order` and `output_order` contain signed one-based indices. A negative index reverses polarity. Multiply each entry of `source_weights_x2` by 0.5 to recover the source coefficients. The source takes the sign of a dot product. The receiver uses positive and negative ReLU branches with opposite weights and a zero threshold.
+- `v7_hints`, `v9_hints` and `v9_plain` contain the eight predicted signs. The hinted prompt gives each target wire its corresponding source entry, or marks the positive, negative or absent mention in the English request. V7 trained with hints throughout. V9 alternated hints by training row, then evaluated each development prompt both ways. Only the two V9 columns isolate the effect of removing hints at evaluation.
+- The analytical comparison uses the parsed conditions for English or inverts the signed donor permutation and applies the destination permutation. It needs no training. It knows the task structure.
+- Each adapter trained on 1,024 rule instances (128 distinct signed rules), three modes per instance. Development has 64 distinct rules across 24 feature triples absent from the 16 training triples. The 64 include 32 complementary pairs. All rows reuse the same vocabulary and task family. We selected these two runs retrospectively to compare full hints with mixed training.
+
+We fitted rank-32 low-rank adapters to attention Q, V, O and feed-forward down projections in the last eight blocks. The run configuration used seed 15240, AdamW with learning rate 0.0002, weight decay 0.01, gradient clipping at 1, batch size 8 and ten epochs. Both sets of replay results are development measurements.
 
 ## Shipment routing
 

@@ -1,4 +1,4 @@
-"""Build the six-page paper and its public preview with ReportLab and PyMuPDF."""
+"""Build the eleven-page paper and its public preview with ReportLab and PyMuPDF."""
 import csv
 import re
 from pathlib import Path
@@ -17,7 +17,7 @@ A = R - L
 INK, GRAY, TEAL, HOT = "#102638", "#455D6B", "#006D67", "#B64624"
 PALE, WARM, RULE = "#E5F4F0", "#FCEDE6", "#D0DCE0"
 WEB = "https://github.com/iangogentic/atlas-transfer-audit"
-TITLE = "Can You Copy a Rule You Never See?"
+TITLE = "We Trained an AI to Rewire Other AIs"
 S, B, T, I = "Helvetica", "Helvetica-Bold", "Times-Roman", "Times-Italic"
 with (D.parent / "data/paired.csv").open(encoding="utf-8") as f:
     data = list(csv.DictReader(f))
@@ -51,10 +51,29 @@ def page(n):
     txt(R, 36, "RESEARCH NOTE     •     DEC 2026", 8.4, B, GRAY, "r")
     rect(L, 46, A, .8, RULE)
     rect(L, 747, A, .8, RULE)
-    txt(L, 764, "Greenberg    /    Can You Copy a Rule You Never See?", 8.7, S, GRAY)
-    txt(R, 764, f"{n:02}     /     10", 9, B, TEAL, "r")
+    txt(L, 764, "Greenberg    /    We Trained an AI to Rewire Other AIs", 8.7, S, GRAY)
+    txt(R, 764, f"{n:02}     /     11", 9, B, TEAL, "r")
     c.linkURL(WEB, (L, 20, 320, 45))
     return 63
+
+
+def editor_example(y):
+    rect(L,y,A,110,INK)
+    txt(L+14,y+20,"ENGLISH REQUEST",8.7,B,"#73E2C9")
+    txt(L+14,y+40,"Return yes when at least two conditions hold among loud, soft, not dark.",12,T,"#FFFFFF")
+    for j, word in enumerate(("+open","−loud","−hot","+wet","+dark","+soft","+fast","+red")):
+        x=L+33+j*61
+        txt(x,y+66,word,10,S,"#B7CEDB","c")
+        sign=("0","−1","0","0","−1","+1","0","0")[j]
+        txt(x,y+92,sign,16,B,"#73E2C9" if sign!="0" else "#FFFFFF","c")
+    return y+117
+
+
+def editor_table(y):
+    return table(y, [("Editor","English to weights","Transfer","Read"),
+        ("V7 with hints",64,64,64),("V9 with hints",64,59,64),
+        ("V9 without hints",60,52,63),("Direct formula",64,64,64)],
+        [9,260,380,481],[3])
 
 
 def cotton(y):
@@ -214,7 +233,7 @@ def refs(y):
 
 def typeset():
     c.setTitle(TITLE)
-    c.setSubject("Transferring classifiers into Qwen when examples leave the answer open")
+    c.setSubject("A language model writes the weights of tiny neural networks")
     c.setAuthor("Ian Greenberg")
     for n, block in enumerate(body.split("## References")[0].split("\n---\n"), 1):
         y = page(n)
@@ -261,27 +280,24 @@ def card():
     import io
     buf = io.BytesIO()
     c = Canvas(buf, pagesize=(1200, H), invariant=1)
-    rect(0, 0, 1200, H, "#F5F7F5")
-    rect(0, 0, 14, H, TEAL)
-    txt(68, 65, "ATLAS    /    CLASSIFIER TRANSFER", 19, B, TEAL)
-    txt(1132, 65, "Qwen3.5-4B    /    Controlled experiment", 19, S, GRAY, "r")
-    txt(66, 148, TITLE, 59, B)
-    txt(68, 203, "Two networks gave identical scores on all 384 examples available for teaching.", 27, S, GRAY)
-    rect(68, 246, 1064, 1, RULE)
-    for i in range(24):
-        for j in range(24):
-            color = TEAL if i//8 != j//8 else "#BFCDD3" if i < 16 else HOT
-            rect(68+j*11, 278+i*11, 9, 9, color)
-    txt(385, 306, "They disagreed on 64 hidden shipments.", 32, B)
-    txt(385, 361, "How often did Qwen follow both rules in separate edits?", 24, S)
-    for i, (s, value, color) in enumerate((("Reading the weights", "64 / 64", TEAL),
-                                            ("Teaching from those scores", "0 / 64", HOT))):
-        txt(385, 427+i*54, s, 26, B)
-        txt(1132, 427+i*54, value, 35, B, color, "r")
-    txt(385, 532, "Five phrasings per shipment. With seven, the first result fell to 62/64.", 21, S, GRAY)
-    rect(68, 565, 1064, 1, RULE)
-    txt(68, 603, "Engineered exception   /   One well-chosen extra query could distinguish the rules.", 20, B, INK)
-    txt(1132, 603, "Ian Greenberg", 20, B, TEAL, "r")
+    dark, light, sea, gold = "#0B2031", "#F2F8F5", "#58E3C3", "#FFAC79"
+    muted = "#B3C9D5"
+    rect(0, 0, 1200, H, dark)
+    txt(60, 58, "ATLAS    /    LEARNED MODEL EDITING", 18, B, sea)
+    txt(1140, 58, "Ian Greenberg", 19, S, muted, "r")
+    txt(57, 144, "We trained an AI to rewire other AIs.", 60, B, light)
+    txt(60, 200, "A language model wrote the weights. Then we switched it off.", 32, S, light)
+    rect(60, 239, 1080, 1, "#355163")
+    txt(60, 294, "ENGLISH RULES THAT WORKED ON EVERY INPUT", 19, B, sea)
+    for i, (label, k, col) in enumerate([("With feature hints",64,sea),("Without hints",60,gold)]):
+        y=355+88*i
+        txt(60, y, label, 26, B, light)
+        for j in range(64):
+            rect(355+(j%32)*19, y-33+(j//32)*21, 16, 18, col if j<k else "#445665")
+        txt(1140,y+1,f"{k}/64",42,B,col,"r")
+    txt(60, 511, "One square per rule. One wrong answer in 256 tests meant failure.", 26, S, light)
+    rect(60, 547, 1080, 1, "#355163")
+    txt(60, 595, "Synthetic classifiers   /   Same V9 adapter   /   A simple formula also scored 64/64", 23, S, muted)
     c.showPage()
     c.save()
     with pymupdf.open(stream=buf.getvalue(), filetype="pdf") as doc:

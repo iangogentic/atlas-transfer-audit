@@ -1,20 +1,40 @@
-# Can You Copy a Rule You Never See?
-~ Transferring classifiers into Qwen when examples leave the answer open
+# We Trained an AI to Rewire Other AIs
+~ A language model writes the weights of tiny neural networks
 
-@cotton
-! Figure 1. A recorded shipment from the test set. A and B are route labels. The two columns on the right show the first token from separate edits of the same Qwen3.5-4B checkpoint, one per source. All seven phrasings gave this result for cotton bound for Boston.
+@editor_example
+! The first English request in our development set. The eight outputs set sixteen connections in a small classifier. We can switch the language model off and test the resulting network on every possible input.
 
 ## Abstract
-Two dispatch systems score 384 shipments identically, down to the last bit. Where should they send cotton bound for Boston? One says B. The other says A. We built this disagreement into a pair of small neural networks to test what a model editor can recover from weights when examples leave two rules equally plausible.
+Can a language model program another neural network by writing its weights? We trained an adapter on Muse Glimmer 1.5 to predict eight signed coefficients. Each prediction controls a pair of connections in a fixed network. A single wrong sign can change the answer on dozens of inputs.
 
-We edited 51 units in the final feed-forward block of Qwen3.5-4B [13] for each rule. On all 64 shipments where the sources disagreed, both edits reproduced their own source across five familiar phrasings. Requiring success on two more phrasings reduced that count to 62. A student given every permitted score produced identical edits for the two sources. One query from the disagreement set would have distinguished them.
+We tested 64 rules built from combinations of features held out of training. With a helper that matched each feature to its mention in the request, the editor wrote 64 working classifiers. A second adapter wrote 64 with hints and 60 without. Given a donor network’s weights instead of an English request, that second adapter transferred 52 rules without hints. We required every one of 256 inputs to pass per rule. A direct formula solved all 64.
 
-The gap narrowed on four independently trained classifiers. In a separate language test, a change in wording took exact agreement from 2,496 of 2,496 to zero. Finally, a sentiment classifier installed in Qwen matched 2,869 of 3,000 source decisions, including 722 errors. Together these experiments show why a transfer claim needs to specify which examples a teacher can see, how a user invokes the rule and whether reproducing it helps.
+What happens when the network we want to edit is itself a language model? We built separate compilers for Qwen. One copied a hidden routing exception by editing 51 neurons. Another matched a sentiment classifier on 2,869 of 3,000 reviews, including 722 mistakes. We study what makes a rule survive the move, when the model invokes it and what else changes.
 
-## 1   A test a perfect imitator can fail
-A student could memorize all 384 scores and still have no way to choose between these routes. The interesting part is what happens after the writer has access to the answer. Can it carry the exception through a change of architecture, recognize the two words that activate it and make the right route the most likely next token?
+## 1   What the editor has to figure out
+Look at the word “loud” above. It counts in favor of a yes. So why does the editor write a negative weight for it? The receiving network happens to store that feature backwards. Its second wire carries the negative of loud. Writing another minus sign cancels the first one.
 
-We give the writer the source graph, weights, input dictionaries and a calibrated interface to Qwen. We ask it to produce a separate patch for each source. Neither source runs at inference. By testing both patches on exactly the same words, we can tell whether the output depends on which source we chose.
+Every receiving layout can shuffle and flip the wires. We tell the editor the layout. It must decide which signals matter, which to ignore and which signs to reverse. Once it has made those choices, a small program fills in the weights. The result is a network we can save, reopen and run by itself.
+
+The eight inputs are binary flags. Exactly three matter. Each can be positive or negated. The classifier says yes when at least two of the three conditions hold. On each trial Glimmer sees either a templated sentence or a linear donor’s named columns and coefficients. It scores three tokens per position, encoding minus one, zero and plus one.
+
+---
+# 1.1   Who did the work?
+For input z on a signed wire, we set the weights on ReLU(z) and ReLU(−z) to w and −w. Their joint contribution is wz. We threshold the sum at zero. The editor chooses the signs. Our code supplies the architecture, the input dictionary and the rule for expanding eight numbers into sixteen weights.
+
+## 1.2   Take the hints away
+We fitted rank-32 adapters in the last eight blocks for ten epochs. Each run used 1,024 rule instances in three tasks, or 3,072 training rows, drawn from 16 feature triples. Development used 24 disjoint triples and 32 pairs of opposite rules. The three tasks share those 64 rules. Reading returns coefficients in standard order. Writing and transfer must respect the receiving layout.
+
+@editor_table
+! Rules correct on every input, out of 64 per column. V7 always received hints. V9 alternated hinted and plain training rows. Both V9 rows use the same adapter. The formula reorders signed coefficients or uses the parsed conditions directly.
+
+For English, the helper identifies a positive mention, a negated mention or an absent feature next to each wire. For transfer it retrieves the matching source column. Those hints do much of the work. Compare the two V9 rows to isolate their effect at evaluation. Even without hints, all feature names, column signs and the requested order remain visible. We replayed saved predictions. These are development results on a small finite problem.
+
+## 1.3   Can we put a rule inside an LLM?
+We now change tools. The remaining studies use specialized compilers with known input formats. Glimmer did not edit Qwen. In the first test we built two networks that agree on every example available for teaching. We asked whether the compiler could preserve the difference.
+
+@cotton
+! Figure 1. Qwen3.5-4B [13], edited once per source. A and B are route labels. The last two columns give the first token. All seven phrasings produced the same split for this shipment.
 
 ---
 # 2   Hiding an exception in plain sight

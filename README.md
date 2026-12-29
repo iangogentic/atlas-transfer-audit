@@ -1,18 +1,40 @@
-# Can You Copy a Rule You Never See?
+# We Trained an AI to Rewire Other AIs
 
-**[Read the paper](paper/atlas.pdf)** · [Check the twin experiment](analysis/dispatch.py) · [Browse the evidence](data/STUDIES.md) · [Try the classifier compiler](method/README.md) · [Cite](CITATION.cff)
+**[Read the paper](paper/atlas.pdf)** · [Replay the editor](analysis/editor.py) · [Inspect the data](data/STUDIES.md) · [Try the Qwen compiler](method/README.md) · [Cite](CITATION.cff)
 
-Ian Greenberg · Atlas research note · December 2026 · Preprint v2
+Ian Greenberg · Atlas research note · December 2026 · Preprint v3
 
-**Two neural networks gave identical scores on every one of 384 shipments. We asked where to send cotton bound for Boston.**
+**We gave a language model a sentence. It gave us eight numbers.**
 
-One said **B**. The other said **A**.
+Those numbers set the weights of a tiny neural network. Then we switched the language model off. The little network had to get every possible input right. One mistake and it failed.
 
-We built a pair of routing networks with a hidden exception. We gave one method all 384 permitted scores. A second method read the networks' weights and input dictionaries. Both methods wrote separate edits into the final feed-forward block of Qwen3.5-4B.
+[![Glimmer wrote 64 of 64 working classifiers with feature hints and 60 of 64 without. Each rule had to pass all 256 inputs. A direct formula got all 64.](paper/preview.png)](paper/atlas.pdf)
 
-[![Among 64 shipments on which the rules disagreed, reading the weights preserved both decisions on all 64 across five phrasings, versus zero for a teacher limited to the identical score records. Two more forms brought the first count to 62.](paper/preview.png)](paper/atlas.pdf)
+## Why did it give “loud” a negative weight?
 
-**What the zero means.** The teacher still got one route right for cotton. We only counted a shipment if both edits reproduced their respective source on every phrasing. With identical evidence the teacher made identical edits. The 64 disagreements all trace back to one engineered exception. A single query in that region could tell the rules apart.
+> Return yes when at least two conditions hold among loud, soft, not dark.
+
+The first rule in our development set. Glimmer saw the receiving network’s input order and wrote the following values.
+
+| +open | −loud | −hot | +wet | +dark | +soft | +fast | +red |
+|---|---|---|---|---|---|---|---|
+| 0 | −1 | 0 | 0 | −1 | +1 | 0 | 0 |
+
+We wired the second input backwards. The negative weight flips it back. The same weight on the fifth wire means the opposite thing. That input was already facing the right way, and the rule requires “not dark.”
+
+Run `python analysis/editor.py` to test every saved prediction on all 256 inputs. The same adapter without feature hints wrote **60/64** rules from English and transferred **52/64** from another network’s weights. We supplied the architecture, named wires and a fixed rule for expanding eight numbers into sixteen weights. A formula solves this synthetic problem perfectly. [See the exact inputs and controls](data/STUDIES.md).
+
+## What if the model we want to edit is an LLM?
+
+We built **separate compilers** for Qwen. Glimmer wrote weights for the small networks above. It did not perform the Qwen edits.
+
+Two routing networks gave identical scores on all 384 examples available for teaching. We engineered one exception that made them disagree on 64 hidden shipments. Ask where to send cotton bound for Boston and one picks B, the other A.
+
+We compiled each source into a separate copy of Qwen3.5-4B. Each edit rewired **51 neurons** in its final feed-forward block. Both copies picked their own source’s route on all 64 disagreements across five phrasings. Adding two more phrasings reduced the count to 62. Two of 208 unrelated first tokens changed, failing the preservation test.
+
+**Why the teacher got zero paired successes.** Teaching from 384 identical scores gave both copies the same patch. The teacher still got one route right for cotton. We only counted a shipment if both edits reproduced their respective source on every phrasing. With identical evidence the teacher made identical edits. The 64 disagreements all trace back to one engineered exception. A single query in that region could tell the rules apart.
+
+**What you can run here.** [Compile a small classifier into Qwen3](method/README.md) using our episode and bouquet example. For the 51-neuron experiment, we release the source rules and recorded predictions for audit. The shipping compiler and its calibration are outside this release.
 
 ## Try it with two shipments
 
@@ -37,6 +59,7 @@ These studies use different model edits, prompts and scoring rules. We selected 
 Use Python 3.11 or newer from the repository root. Everything below runs offline with the standard library.
 
 ~~~sh
+python analysis/editor.py
 python analysis/boundary.py
 python analysis/reproduce.py --check
 python fixtures/verify.py
@@ -54,7 +77,7 @@ The [study guide](data/STUDIES.md) describes the shipment, wording and review re
 
 ## Release boundaries
 
-The archive contains the 12 episode and bouquet donor networks, the two scope vectors, evaluation prompts, recorded outcomes and portable code. We verified the original policy factors and replayed the recorded scores during packaging. The public installer and fresh inference path still need an independent end-to-end run. We exclude Qwen weights, background question text, student checkpoints and the original training pipeline.
+The archive contains saved Glimmer predictions, the 12 episode and bouquet donor networks, the two scope vectors, evaluation prompts, recorded outcomes and portable code. We verified the original policy factors and replayed the recorded scores during packaging. The public installer and fresh inference path still need an independent end-to-end run. We exclude Qwen weights, background question text, student checkpoints and the original training pipeline.
 
 For a discrepancy, open an issue with the command, software versions, expected result and case IDs. Please omit credentials and local paths.
 
