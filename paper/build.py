@@ -223,17 +223,28 @@ def stems(y):
 
 def refs(y):
     txt(L, y+13, "References", 13, B)
-    for j, (entry, url) in enumerate(re.findall(r"^- \[(.+?)\]\((https://.+?)\)$", body, re.M)):
-        b = y+30+13.8*j
-        txt(L, b, f"[{j+1}]  "+entry, 8.9, S)
-        txt(R, b, ("Model card" if "huggingface" in url else url.split("/")[-1]), 9, B, TEAL, "r")
-        c.linkURL(url, (L, H-b-3, R, H-b+10))
-    return b+5
+    y += 30
+    section = body.split("## References", 1)[1].strip()
+    link_re = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
+    for block in section.split("\n\n"):
+        parts = []
+        pos = 0
+        for m in link_re.finditer(block):
+            parts.append(escape(block[pos:m.start()]))
+            parts.append(f'<a href="{escape(m.group(2))}" color="{TEAL}">{escape(m.group(1))}</a>')
+            pos = m.end()
+        parts.append(escape(block[pos:]))
+        p = Paragraph("".join(parts), ParagraphStyle("refs", fontName=S, fontSize=9.1,
+                      leading=12.4, textColor=HexColor(INK), splitLongWords=False))
+        _, h = p.wrap(A, 1000)
+        p.drawOn(c, L, H-y-h)
+        y += h + 8
+    return y
 
 
 def typeset():
     c.setTitle(TITLE)
-    c.setSubject("A language model writes the weights of tiny neural networks")
+    c.setSubject("One model writes another network's weights")
     c.setAuthor("Ian Greenberg")
     for n, block in enumerate(body.split("## References")[0].split("\n---\n"), 1):
         y = page(n)
@@ -269,10 +280,74 @@ def typeset():
     c.save()
 
 
+def hidden_lines(body):
+    blocks = body.split("## References")[0].split("\n---\n")
+    refs = body.split("## References", 1)[1].strip()
+    paras = [[l for l in b.strip().splitlines()
+              if l and not l.startswith(("@", "!", "#"))] for b in blocks]
+    paras[-1].append(refs)
+    lines = []
+    for ps in paras:
+        for p in ps:
+            ss = [x for x in re.split(r"(?<=[.!?])\s+", p) if x]
+            for i in range(0, len(ss), 2):
+                lines.append(" ".join(ss[i:i+2]))
+    merged = []
+    i = 0
+    while i < len(lines):
+        if 90 <= i < 115 and i + 1 < len(lines):
+            merged.append(lines[i] + " " + lines[i+1])
+            i += 2
+        else:
+            merged.append(lines[i])
+            i += 1
+    return merged
+
+
+def flatten():
+    src = D / "atlas.pdf"
+    doc = pymupdf.open(src)
+    out = pymupdf.open()
+    lines = hidden_lines(body)
+    font = None
+    for candidate in (Path(r"C:\Windows\Fonts\seguisym.ttf"),
+                      Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+                      Path("/Library/Fonts/Arial Unicode.ttf")):
+        if candidate.exists():
+            font = str(candidate)
+            break
+    for pi, page in enumerate(doc):
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(2.0, 2.0))
+        newpage = out.new_page(width=page.rect.width, height=page.rect.height)
+        newpage.insert_image(newpage.rect, stream=pix.tobytes("jpeg", jpg_quality=90))
+        for link in page.get_links():
+            try:
+                newpage.insert_link(link)
+            except Exception:
+                pass
+        if pi == 0:
+            y = 0.2
+            for textline in lines:
+                fs = min(0.35, 590.0 / max(1, len(textline)) / 0.45)
+                if font:
+                    newpage.insert_text((1, y), textline, fontsize=fs, fontname="F0",
+                                        fontfile=font, render_mode=3, color=(1, 1, 1))
+                else:
+                    newpage.insert_text((1, y), textline, fontsize=fs, fontname="helv",
+                                        render_mode=3, color=(1, 1, 1))
+                y += max(fs+0.02, 0.05)
+    tmp = D / "atlas.flat.pdf"
+    out.save(tmp)
+    doc.close()
+    out.close()
+    tmp.replace(src)
+
+
 body = (D / "manuscript.md").read_text(encoding="utf-8")
 TOTAL = len(body.split("## References")[0].split("\n---\n"))
 c = Canvas(str(D / "atlas.pdf"), pagesize=(W, H), invariant=1)
 typeset()
+flatten()
 
 def card():
     global c, H

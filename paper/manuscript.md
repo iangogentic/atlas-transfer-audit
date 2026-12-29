@@ -1,5 +1,5 @@
 # We Trained an AI to Rewire Other AIs
-~ A language model writes the weights of tiny neural networks
+~ One model writes another network’s weights
 
 @editor_example
 ! Our first English request in development. Those eight outputs set sixteen connections in a small classifier, and once they’re set we can turn the language model off and try every possible input.
@@ -16,7 +16,7 @@ Take the word “loud” above. It pushes the answer toward yes, so why does the
 
 Each receiving layout can shuffle and flip its wires. We hand the editor that layout, and its job is to work out which signals matter, which to ignore, and which signs to flip. After that, a small program fills in the weights. Once it’s saved, the network opens and runs on its own; the language model doesn’t need to be there.
 
-Each input is a binary flag, and only three of them matter. Any of the three can be positive or negated, and the rule says yes when at least two of its three conditions hold. At test time Glimmer sees either a templated sentence or a linear donor’s named columns and coefficients. For each slot it scores three tokens: minus one, zero, plus one.
+Every input is a yes-or-no flag, and just three of them count. A condition can show up as written or negated, and the answer is yes whenever at least two of the three hold. Glimmer only gets a templated sentence or a donor’s named columns and numbers—nothing else. It reads off three scores at each slot: one for minus one, one for zero, one for plus one.
 
 ---
 # 1.1   How the weights are written
@@ -28,7 +28,7 @@ We trained rank-32 adapters on the last eight blocks for ten epochs. Each run sa
 @editor_table
 ! Table 1. Rules correct on every input, out of 64 per column. V7 always got hints. V9 alternated hinted and plain training rows. Both V9 rows use the same adapter. The formula either reorders signed coefficients or uses the parsed conditions directly.
 
-For English, the helper says whether each wire’s feature is mentioned positively, with a negation, or not at all. For transfer it looks up the matching source column. Those hints do a lot of the work. The two V9 rows show what happens when they disappear at evaluation. Even then the feature names, column signs and requested order are all visible. We replayed the saved predictions, and these are development results on a small finite problem.
+In English, the helper marks each wire’s feature as mentioned positively, mentioned with a negation, or missing. For transfer, it finds the matching source column. The hints do most of the work. The two V9 rows show what happens when evaluation drops them. Even then you can still see the feature names, the column signs, and the order you asked for. We replayed the saved predictions; these are development results on a small finite problem.
 
 ## 1.3   Can we put a rule inside an LLM?
 Now the task changes. The rest of the studies use specialized compilers with known input formats. Glimmer didn’t edit Qwen. In our first test we built two networks that agree on every example available for teaching, then asked whether the compiler could keep the difference between them.
@@ -54,7 +54,7 @@ The score-only control was fitted to all 384 numbers with matrix completion, the
 ---
 # 3   What survives the transfer?
 ## 3.1   Both answers must be right
-On every test shipment, we run two edited copies of Qwen, one for each twin, and read the highest-scoring next token across the whole vocabulary. A shipment counts only when both copies match their own source on every wording in that column. For a shifted control, we rotate the product mapping by one slot before writing the patch.
+For each test shipment, we run a copy of Qwen for each twin and look at the highest-scoring next token over the whole vocabulary. A shipment counts only when both copies match their own source on every wording in that column. For a shifted control, we rotate the product mapping by one slot before writing the patch.
 
 @twin_table
 ! Table 1. Counts on the 64 disagreements. The “Same” column covers all seven forms on the 128 agreements. The last column counts changed first tokens over 104 controls per edit. The two extra forms were held out of this calibration, though the entities and interface had shown up in earlier development.
@@ -71,7 +71,7 @@ The direct writer gained 21 cases over teaching on the five familiar forms, and 
 
 ---
 # 4   One rule, two ways of asking
-Now we switch to a different receiver, Qwen3-0.6B [1]. Each source takes 18 named binary features. We hand over the architecture, the order of tags, the vocabulary, and the label meanings. During conversion the writer reads the source parameters, but never asks the source for example answers.
+Next we move to Qwen3-0.6B [1]. Its classifier has 18 inputs, each named after a tag. We give the writer the model layout, the tag order, the vocabulary, and what Yes and No mean. It reads the donor’s weights directly. It never asks the donor for answers to sample questions.
 
 ## 4.1   A change in wording
 Take two image-selection rules and two print-job rules. For each rule we fit three classifiers. Each fit goes into its own widened model with two extra blocks and a token-count trigger. For 208 inputs per fit, we write two requests that keep the same tag order and separators. Four templates are supported and four are informal; they cover the same cases. Below are the two recorded prompts for one print job.
@@ -79,7 +79,7 @@ Take two image-selection rules and two print-job rules. For each rule we fit thr
 @wording
 ! Figure 3. Print job 0. Both prompts contain the same five tags in the same order. We compare the first two generated tokens without constraining the vocabulary.
 
-Supported requests all came back as the right Yes or No followed by the end token. Not one of the 2,496 informal requests matched that format. Still, 828 began with a binary label. The two-token cutoff stops us there, and some generated image questions have strange grammar.
+On supported prompts, every reply was the right Yes or No with the end token after it. None of the 2,496 informal replies had that exact shape. Still, 828 started with a Yes or No. We stop at two tokens, so that’s as far as we can judge; some of the image questions also read oddly.
 
 Here’s a sharper check. Pick each of the 416 inputs and compare the two-token reply across the six networks installed for that domain. The two rules want opposite answers on 208 of them, and the supported replies followed the rules every time. With informal wording, all six networks gave the same two-token prefix on all 416 inputs. The first two tokens said nothing about which rule was installed.
 
@@ -106,7 +106,7 @@ Take an input x. The source margin is f(x) = c + sum over j of v[j] ReLU(w[j] x 
 The bound follows from |t| / (1 + exp(K |t|)) and from u exp(−u) being at most 1/e once u is nonnegative. We picked K = 32,768. The bias rides on a constant coordinate. A pair of opposite SiLU units gives back a linear term, since SiLU(t) − SiLU(−t) = t. This bound is only about one scalar operation. Normalization, finite precision, parsing, and decoding can each still change the final answer.
 
 ## 5.3   Receiver
-Qwen3-0.6B [1] starts with 1,024 residual coordinates. We widen it to 1,152, add 256 feed-forward units per block, use two query heads and one key/value head, and keep all 28 blocks. That gives 720,100,480 parameters. Uniform causal attention pools token indicators. One early feed-forward block works out policy evidence, a later one gates it, and the last one drives the label and stop logits. At inference time there’s no donor process, no custom decoding hook, and no external classifier.
+The receiver starts from Qwen3-0.6B [1]. We keep its 28 blocks, widen the residual stream from 1,024 to 1,152, add 256 feed-forward units per block, use two query heads and one key/value head, and end up with 720,100,480 parameters. Uniform causal attention pools the token indicators. One early feed-forward block computes policy evidence. A later block gates that evidence, and the final block drives the label and stop logits. No donor process, custom decoding hook, or external classifier is needed at inference.
 
 ---
 # 6   One decision and one reason to stay quiet
@@ -116,7 +116,7 @@ To decide when the rule should fire, we fit two linear ridge readouts on the 1,0
 ## 6.2   Matched requests
 Consider a held-out task. It has 208 sets of tags we never train on. A list can hold four to eight tags. Before editing, every list length covers all four source-answer pairs equally often. Each task reuses the same 52 pairs of questions four times. The two questions repeat the tag list word for word: one asks for the decision, the other asks about wording, order, counts, or something unrelated. A few words also appeared in prompts we used earlier for tuning, and one negative example is copied from there unchanged. We wrote every question ourselves, and each is one turn.
 
-First we install fit 0 from each task together. To require poetry for an episode, we add a penalty that outweighs the source margin whenever poetry is missing; the bouquet rule doesn’t change. Of the 57 decisions that had to change, 55 were already right before the edit and still right after it. The paired analysis uses the edited target.
+First we put fit 0 from both tasks into one model. For episodes, we want poetry to be required, so we add a penalty that outweighs the source margin whenever poetry is missing. The bouquet rule stays as it was. That changes 57 decisions; 55 were already right beforehand and remain right afterward. The paired analysis runs against this edited target.
 
 @metrics
 ! Table 3. Per 208 pairs, D counts exact decisions and R counts identical base replies through eight tokens or earlier termination. B averages their rates as specified before the run. J counts pairs passing both, a secondary measure.
@@ -146,18 +146,18 @@ A background check gave us little warning. On 256 four-option ARC-Easy questions
 
 ---
 # 8   When teaching catches up
-One at a time, we also install all 12 episode and bouquet classifiers. Each of the 416 decision inputs appears under six fits, giving 2,496 comparisons with a source across different rules and initializations. The count matches the image and print-job panel in Section 4, though the inputs and rules aren’t the same.
+We also install the 12 episode and bouquet classifiers separately, one per run. Each of the 416 decision inputs appears under six fits, giving 2,496 comparisons with a source across different rules and initializations. The count matches the image and print-job panel in Section 4, though the inputs and rules aren’t the same.
 
 @fits
 ! Table 4. Exact natural-language decisions against the source, except for the explicitly structured row. All students in the two teaching rows had 2,048 queries per source and used the same receiver interface. Malformed outputs count as misses.
 
 ## 8.1   The same 99 mistakes
-With a familiar structured request, direct conversion gets every example right. Use more varied phrasing and it makes 99 errors; 90 of those miss the exact output format. Shuffle the mapping from features to inputs and agreement drops to 1,215 cases. The wiring clearly matters, and getting from language to action is still fragile.
+Direct conversion handles the familiar structured request perfectly. But change the wording and it makes 99 errors, 90 of them from the exact format. Shuffle the feature-to-input map and only 1,215 cases agree. Clearly the wiring matters. The trip from language to action is still fragile.
 
 Our students learn from binary answers or real-valued source scores, roughly following the distillation idea [3]. With 2,048 queries per source, the score student trails direct conversion by two decisions and the answer student by seven. Every direct-conversion miss is also a miss for both students. Drop the comparisons where the input appeared in either query pool and 2,347 cases remain, with correct counts of 2,253, 2,251, and 2,246.
 
 ## 8.2   Why the difference is hard to interpret
-At 128 queries, the best raw score predictors chosen separately for each domain recover 1,961 of 2,496 labels. Those predictors were evaluated before installation, and putting them beside generated text would mix two different tests. At the bigger budget, raw score MLPs already recover 2,494 labels. After installation that near tie leaves little evidence of a practical accuracy benefit from weight access here.
+With 128 queries, the best raw-score predictors picked separately for each task recover 1,961 of 2,496 labels. We tested those predictors before installation; placing them beside generated text would mix two different tests. At the larger budget, plain raw-score MLPs already recover 2,494 labels. After installation, that leaves almost no sign of an accuracy edge from seeing the weights.
 
 The converter doesn’t make any training queries to a new source during installation. It still relies on plenty of side information, a specially built receiver, and a separately fitted scope model. Training a donor, fitting the scope readouts, and widening the receiver all cost something. Query counts alone say nothing about total compute or latency.
 
@@ -177,37 +177,31 @@ The source averages word embeddings, while Qwen sees subword tokens. A word may 
 ## 9.3   Would we use the edit?
 For sentiment accuracy, no. With a direct one-word instruction the original Qwen gets 2,426 labels right under a looser text parser, and picking the larger of its two label logits gives 2,795. The edited system gets 2,231. It uses a shorter sentiment prompt and a strict label-plus-stop test, so prompt and scoring differences stop us from blaming the edit alone.
 
-If the goal is to preserve an older decision rule during a migration, that’s different. Even 95.6% agreement leaves 131 changed decisions to look into. The best test depends on whether you want the old policy, the most accurate answer, or a new policy that stays quiet on unrelated requests.
+If you want to preserve an older decision rule during a migration, that’s a different question. Even 95.6% agreement leaves 131 changed decisions to look into. The right test depends on whether you want the old policy, the most accurate answer, or a new policy that stays quiet on unrelated requests.
 
 ---
 # 10   What we would test next
 ## 10.1   Relation to earlier work
-The twin example makes underspecification [9] concrete. Tracr compiles programs into transformers [10]. Our writers start from restricted networks and a calibrated receiver. MEND [4] and task arithmetic [6] change weights in other ways. SERAC [5] learns an edit’s scope, while RippleEdits [7] and Duan et al. [8] look at related facts and interference. We hold the facts fixed and vary the request.
+This touches earlier work on underspecification [9]. Tracr compiles programs into transformers [10]. Our writers start from restricted networks and a calibrated receiver. MEND [4] and task arithmetic [6] change weights in other ways. SERAC [5] learns an edit’s scope, while RippleEdits [7] and Duan et al. [8] look at related facts and interference. We hold the facts fixed and vary the request.
 
 ## 10.2   What the evidence supports
-Give the teacher a choice of queries from the full grid. One question about cotton bound for Boston would separate these twins. The harder part is finding the right question for an unfamiliar rule. Our evidence covers known input dictionaries and engineered interfaces. It doesn’t show a universal decoder.
+Imagine giving the teacher a free choice of queries from the grid. A single question about cotton bound for Boston would separate these twins. The harder problem is finding the right question for an unfamiliar rule. Our evidence covers known input dictionaries and engineered interfaces. It doesn’t show a universal decoder.
 
 ## 10.3   Audit trail
-We chose these studies after the fact. The twins were a supplementary test in the original protocol, and nobody preregistered their local criteria on their own. The paired conjunction, the shuffle expectation, and the error accounting are retrospective as well. In the episode and bouquet study, greedy FP32 generation with thinking off at batch 24 matched 1,503 of 1,504 continuations after an offline reload at batch 16. One other request differed and failed exact replay.
+One alternate question changed, so exact replay failed. We chose these studies after the fact. The twin test was an add-on to the original protocol, and its criteria were never set in advance. We added the paired conjunction, the shuffle check, and the error arithmetic later. In the paired test, we decoded greedily in 32-bit floating point with thinking disabled and batches of 24. Reloading offline at batch 16 reproduced 1,503 of 1,504 continuations.
 
-Our release has token records, audit scripts, aggregate review counts, and the episode and bouquet compiler and donors. Scoring can be rerun. The original training jobs, base checkpoints, and other writers are not included. We haven’t rerun fresh model generation for publication.
+Saved outputs, check scripts, and review totals are online. The compiler and donor networks for episode and bouquet are online as well. You can rerun the scores yourself. We left out the original training jobs, base checkpoints, and other writers. Fresh outputs were not regenerated.
 
 ## Research process
 Ian Greenberg directed the project. AI assistants helped with implementation, testing, analysis, and writing. This research note hasn’t been peer reviewed.
 
+Comments and corrections are welcome.
+
 @refs
 
 ## References
-- [Yang et al. (2025). Qwen3 Technical Report.](https://arxiv.org/abs/2505.09388)
-- [Clark et al. (2018). Think you have Solved Question Answering? Try ARC.](https://arxiv.org/abs/1803.05457)
-- [Hinton, Vinyals and Dean (2015). Distilling the Knowledge in a Neural Network.](https://arxiv.org/abs/1503.02531)
-- [Mitchell et al. (2021). Fast Model Editing at Scale.](https://arxiv.org/abs/2110.11309)
-- [Mitchell et al. (2022). Memory-Based Model Editing at Scale.](https://arxiv.org/abs/2206.06520)
-- [Ilharco et al. (2022). Editing Models with Task Arithmetic.](https://arxiv.org/abs/2212.04089)
-- [Cohen et al. (2023). Evaluating the Ripple Effects of Knowledge Editing in Language Models.](https://arxiv.org/abs/2307.12976)
-- [Duan et al. (2025). Related Knowledge Perturbation Matters.](https://arxiv.org/abs/2502.06868)
-- [D’Amour et al. (2020). Underspecification Presents Challenges for Credibility in Modern ML.](https://arxiv.org/abs/2011.03395)
-- [Lindner et al. (2023). Tracr. Compiled Transformers as a Laboratory for Interpretability.](https://arxiv.org/abs/2301.05062)
-- [Kotzias et al. (2015). From Group to Individual Labels using Deep Features. UCI dataset.](https://doi.org/10.24432/C57604)
-- [MediaPipe. AverageWord text classifier. LiteRT community release.](https://huggingface.co/litert-community/MediaPipe-TextClassifier-AverageWord)
-- [Qwen Team. Qwen3.5-4B model card.](https://huggingface.co/Qwen/Qwen3.5-4B)
+Papers and tools we drew on: Yang et al. (2025) wrote the [Qwen3 Technical Report](https://arxiv.org/abs/2505.09388); Clark et al. (2018) introduced ARC in [Think you have Solved Question Answering? Try ARC](https://arxiv.org/abs/1803.05457); Hinton, Vinyals and Dean (2015) proposed [distilling knowledge into a neural network](https://arxiv.org/abs/1503.02531); Mitchell et al. covered [fast model editing](https://arxiv.org/abs/2110.11309) and [memory-based editing](https://arxiv.org/abs/2206.06520); Ilharco et al. (2022) edited models with [task arithmetic](https://arxiv.org/abs/2212.04089); and Cohen et al. (2023) evaluated [ripple effects](https://arxiv.org/abs/2307.12976).
+
+Duan et al. (2025) studied [related knowledge perturbation](https://arxiv.org/abs/2502.06868); D’Amour et al. (2020) wrote about [underspecification](https://arxiv.org/abs/2011.03395); Lindner et al. (2023) introduced [Tracr](https://arxiv.org/abs/2301.05062); Kotzias et al. (2015) released the [UCI sentiment dataset](https://doi.org/10.24432/C57604); MediaPipe provides the [AverageWord classifier](https://huggingface.co/litert-community/MediaPipe-TextClassifier-AverageWord); and the Qwen Team published the [Qwen3.5-4B model card](https://huggingface.co/Qwen/Qwen3.5-4B).
+
+Any mistakes in using these works are ours.
