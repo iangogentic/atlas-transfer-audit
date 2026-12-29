@@ -1,4 +1,4 @@
-"""Build the eleven-page paper and its public preview with ReportLab and PyMuPDF."""
+"""Build the paper and its public preview with ReportLab and PyMuPDF."""
 import csv
 import re
 from pathlib import Path
@@ -52,7 +52,7 @@ def page(n):
     rect(L, 46, A, .8, RULE)
     rect(L, 747, A, .8, RULE)
     txt(L, 764, "Greenberg    /    We Trained an AI to Rewire Other AIs", 8.7, S, GRAY)
-    txt(R, 764, f"{n:02}     /     11", 9, B, TEAL, "r")
+    txt(R, 764, f"{n:02}     /     {TOTAL:02}", 9, B, TEAL, "r")
     c.linkURL(WEB, (L, 20, 320, 45))
     return 63
 
@@ -270,6 +270,7 @@ def typeset():
 
 
 body = (D / "manuscript.md").read_text(encoding="utf-8")
+TOTAL = len(body.split("## References")[0].split("\n---\n"))
 c = Canvas(str(D / "atlas.pdf"), pagesize=(W, H), invariant=1)
 typeset()
 
